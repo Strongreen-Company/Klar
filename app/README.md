@@ -177,8 +177,8 @@ repositório oficial `rhasspy/piper-voices`. `--tts edge` envia o texto traduzid
 ## App empacotado
 
 Os releases do GitHub já trazem o app pronto para cada sistema (gerado por `.github/workflows/release.yml`).
-Para gerar o seu: `pip install -r requirements-build.txt && python build.py` — cria `dist/Klar-Windows.zip`,
-`dist/Klar-macOS-<arm64|x64>.dmg` ou `dist/Klar-Linux-<x64|arm64>.tar.gz` conforme o sistema em que roda
+Para gerar o seu: `pip install -r requirements-build.txt && python build.py` — cria `dist/Klar-<versão>-Windows.zip`,
+`dist/Klar-<versão>-macOS-<AppleSilicon|Intel>.dmg` ou `dist/Klar-<versão>-Linux-<x64|arm64>.tar.gz` conforme o sistema em que roda
 (é preciso rodar em cada um). O app empacotado abre sem terminal, mostra uma janelinha de progresso nos downloads da
 primeira vez e guarda o log em `log.txt` na pasta de dados. A chave da OpenAI pode ser colada na janela de configuração.
 Apps não assinados são avisados pelo SmartScreen (Windows) e pelo Gatekeeper (macOS: botão direito > Abrir).

@@ -37,12 +37,12 @@ Pegue a versão do seu sistema na página de [**Releases**](https://github.com/S
 
 | Sistema | Arquivo | Como abrir |
 |---|---|---|
-| 🪟 **Windows** | `Klar-Windows.zip` | Descompacte e abra `Klar\Klar.exe` |
-| 🍎 **macOS** (chip M) | `Klar-macOS-arm64.dmg` | Arraste para *Aplicativos* |
-| 🍎 **macOS** (Intel) | `Klar-macOS-x64.dmg` | Arraste para *Aplicativos* |
-| 🐧 **Linux** | `Klar-Linux-x64.tar.gz` | `tar xzf Klar-Linux-x64.tar.gz && ./Klar/Klar` |
-| 🧩 **Chrome / Edge** | `klar-chrome-*.zip` | Veja [extensão](#-extensão-para-o-navegador) |
-| 🦊 **Firefox** | `klar-firefox-*.zip` | Veja [extensão](#-extensão-para-o-navegador) |
+| 🪟 **Windows** | `Klar-<versão>-Windows.zip` | Descompacte e abra `Klar\Klar.exe` |
+| 🍎 **macOS** (chip M) | `Klar-<versão>-macOS-AppleSilicon.dmg` | Arraste para *Aplicativos* |
+| 🍎 **macOS** (Intel) | `Klar-<versão>-macOS-Intel.dmg` | Arraste para *Aplicativos* |
+| 🐧 **Linux** | `Klar-<versão>-Linux-x64.tar.gz` | `tar xzf Klar-*-Linux-x64.tar.gz && ./Klar/Klar` |
+| 🧩 **Chrome / Edge** | `Klar-<versão>-Extensao-Chrome.zip` | Veja [extensão](#-extensão-para-o-navegador) |
+| 🦊 **Firefox** | `Klar-<versão>-Extensao-Firefox.zip` | Veja [extensão](#-extensão-para-o-navegador) |
 
 > **Primeira abertura.** Os apps ainda não são assinados digitalmente, então o sistema pode avisar:
 > no **Windows**, *Mais informações → Executar assim mesmo*; no **macOS**, botão direito → *Abrir*.
@@ -131,7 +131,7 @@ Klar/
 cd extension
 node testes/rodar.mjs        # testes
 node store/gerar-imagens.mjs # recria prints e imagens das lojas (precisa do Chrome ou Edge)
-node empacotar.mjs           # gera dist/klar-chrome-*.zip, klar-firefox-*.zip e klar-fonte-*.zip
+node empacotar.mjs           # gera dist/Klar-*-Extensao-Chrome.zip, -Extensao-Firefox.zip e -Codigo-Fonte.zip
 
 # app (Python 3.10+)
 cd app
@@ -143,7 +143,7 @@ pip install -r requirements-build.txt && python build.py   # gera o app empacota
 ### Publicar uma versão
 
 ```bash
-git tag v2.0.0 && git push origin v2.0.0
+git tag v1.0.0 && git push origin v1.0.0
 ```
 
 O workflow [`release.yml`](.github/workflows/release.yml) compila o app em Windows, macOS (Apple Silicon e Intel) e Linux,

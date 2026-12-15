@@ -1,4 +1,4 @@
-KLAR 2.0.0 — BUILD INSTRUCTIONS / COMO GERAR OS PACOTES
+KLAR 1.0.0 — BUILD INSTRUCTIONS / COMO GERAR OS PACOTES
 =======================================================
 
 Requirements / Requisitos
@@ -10,8 +10,8 @@ Steps / Passos
   3. The Chrome package is created in  dist/chrome/  and the Firefox one in  dist/firefox/.
   4. (Easy way: `node empacotar.mjs` builds and creates the three .zip files in dist/.)
      Or zip the CONTENTS of each folder (manifest.json at the zip root):
-       cd dist/chrome  && zip -r -X ../klar-chrome-2.0.0.zip .
-       cd dist/firefox && zip -r -X ../klar-firefox-2.0.0.zip .
+       cd dist/chrome  && zip -r -X ../Klar-1.0.0-Extensao-Chrome.zip .
+       cd dist/firefox && zip -r -X ../Klar-1.0.0-Extensao-Firefox.zip .
   5. Tests (optional):   node testes/rodar.mjs
 
 What build.mjs does / O que o build.mjs faz

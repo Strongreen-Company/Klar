@@ -1,7 +1,7 @@
 // Gera os dois pacotes a partir do mesmo código (mesmo esquema do Laut):
 //   dist/chrome   -> Chrome Web Store (manifest.json como está; tradução pela Translator API do Chrome)
 //   dist/firefox  -> addons.mozilla.org (manifest adaptado; tradução local com Bergamot em WebAssembly)
-// Uso: node build.mjs   (depois: cd dist/firefox && zip -r -X ../klar-firefox.zip .)
+// Uso: node build.mjs   (depois: cd dist/firefox && zip -r -X ../Klar-Extensao-Firefox.zip .)
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const COMMON = [
@@ -38,7 +38,7 @@ ff.content_security_policy = { extension_pages: "script-src 'self' 'wasm-unsafe-
 ff.background = { scripts: ["tts-compat.js", "bergamot-engine.js", "fala.js", "background.js"] }; // Firefox: página de eventos
 ff.browser_specific_settings = {
   gecko: {
-    id: "klar@strongreen.com",
+    id: "contato@strongreen.com",
     strict_min_version: "140.0", // data_collection_permissions (o Klar não coleta dados)
     data_collection_permissions: { required: ["none"] },
   },

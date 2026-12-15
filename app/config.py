@@ -8,7 +8,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSAO = "2.0.0"
+VERSAO = "1.0.0"
 NOME = "Klar"                 # "klar" = "claro" em alemão (lê-se "clar")
 AMARELO = "#FBAD18"           # cor da marca
 APP = NOME

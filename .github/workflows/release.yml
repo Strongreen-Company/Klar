@@ -1,6 +1,6 @@
 name: Release
 
-# Para publicar:  git tag v2.0.0 && git push origin v2.0.0
+# Para publicar:  git tag v1.0.0 && git push origin v1.0.0
 # (ou rode manualmente em Actions > Release > Run workflow, informando a tag)
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag da versão (ex.: v2.0.0)"
+        description: "Tag da versão (ex.: v1.0.0)"
         required: true
 
 permissions:

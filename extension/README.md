@@ -46,10 +46,10 @@ A lista padrão está em `termos.js` e você pode acrescentar os seus no painel.
 
 ## Instalar para testar
 
-- **Chrome / Edge:** baixe `klar-chrome-*.zip` em [Releases](https://github.com/Strongreen-Company/Klar/releases/latest), descompacte, abra `chrome://extensions`, ligue o *Modo do desenvolvedor* e
+- **Chrome / Edge:** baixe `Klar-*-Extensao-Chrome.zip` em [Releases](https://github.com/Strongreen-Company/Klar/releases/latest), descompacte, abra `chrome://extensions`, ligue o *Modo do desenvolvedor* e
   use *Carregar sem compactação* na pasta.
 - **Firefox:** abra `about:debugging#/runtime/this-firefox` → *Carregar extensão temporária…* → escolha o `manifest.json`
-  da pasta descompactada de `klar-firefox-*.zip` (some ao fechar o Firefox; para instalar de forma permanente é
+  da pasta descompactada de `Klar-*-Extensao-Firefox.zip` (some ao fechar o Firefox; para instalar de forma permanente é
   preciso assinar no addons.mozilla.org).
 
 ## Por que o Klar não é um recurso do Laut
@@ -80,7 +80,7 @@ Veja `COMO-COMPILAR.txt`. Arquivos principais: `content.js` (lê a legenda, trad
 ## Antes de publicar nas lojas
 
 - **`LICENSE`:** é o texto do Laut com o nome trocado; revise.
-- **ID do Firefox** (`build.mjs`): `klar@strongreen.com` é sugestão; o ID não pode mudar depois de publicado.
+- **ID do Firefox** (`build.mjs`): `contato@strongreen.com`; o ID não pode mudar depois de publicado.
 - **Justificativa de permissões** (Chrome Web Store): o Klar lê só o elemento escolhido nos sites listados; a política
   está em `politica-de-privacidade-klar.html` (publique em uma URL e informe no cadastro).
 - **Sites:** para acrescentar um site, edite `host_permissions` e `content_scripts.matches` no `manifest.json`.

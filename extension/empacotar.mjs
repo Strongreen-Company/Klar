@@ -1,7 +1,7 @@
 // Gera os .zip prontos para as lojas, sem precisar do programa "zip":
-//   dist/klar-chrome-<versão>.zip   -> Chrome Web Store (e Edge Add-ons)
-//   dist/klar-firefox-<versão>.zip  -> addons.mozilla.org
-//   dist/klar-fonte-<versão>.zip    -> código-fonte (o addons.mozilla.org pede, por causa do Bergamot)
+//   dist/Klar-<versão>-Extensao-Chrome.zip   -> Chrome Web Store (e Edge Add-ons)
+//   dist/Klar-<versão>-Extensao-Firefox.zip  -> addons.mozilla.org
+//   dist/Klar-<versão>-Codigo-Fonte.zip    -> código-fonte (o addons.mozilla.org pede, por causa do Bergamot)
 // Uso: node empacotar.mjs        (roda o build.mjs antes)
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -55,7 +55,7 @@ function zip(destino, base, lista) {
 mkdirSync("dist", { recursive: true });
 for (const nav of ["chrome", "firefox"]) {
   const dir = join("dist", nav);
-  zip(join("dist", `klar-${nav}-${versao}.zip`), dir, arquivos(dir));          // manifest.json na raiz do zip
+  zip(join("dist", `Klar-${versao}-Extensao-${nav === "chrome" ? "Chrome" : "Firefox"}.zip`), dir, arquivos(dir));          // manifest.json na raiz do zip
 }
 const fora = new Set(["dist", "node_modules", ".git", "store"]);
-zip(join("dist", `klar-fonte-${versao}.zip`), ".", arquivos(".", (p) => fora.has(p.split(sep)[0])));
+zip(join("dist", `Klar-${versao}-Codigo-Fonte.zip`), ".", arquivos(".", (p) => fora.has(p.split(sep)[0])));

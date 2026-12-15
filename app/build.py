@@ -1,8 +1,8 @@
 """Gera o app empacotado (sem terminal) para o sistema ATUAL e o arquivo para distribuir.
 
-  Windows -> dist/Klar-Windows.zip   (pasta Klar/ com Klar.exe)
-  macOS   -> dist/Klar-macOS-<arm64|x64>.dmg   (Klar.app)
-  Linux   -> dist/Klar-Linux-<x64|arm64>.tar.gz  (pasta Klar/ com o executável Klar)
+  Windows -> dist/Klar-<versão>-Windows.zip   (pasta Klar/ com Klar.exe)
+  macOS   -> dist/Klar-<versão>-macOS-<AppleSilicon|Intel>.dmg   (Klar.app)
+  Linux   -> dist/Klar-<versão>-Linux-<x64|arm64>.tar.gz  (pasta Klar/ com o executável Klar)
 
 Não dá pra gerar o app de um sistema a partir de outro: rode em cada um (o GitHub Actions faz isso,
 veja ../.github/workflows/release.yml).
@@ -76,17 +76,17 @@ def ajustar_mac():
 
 def compactar():
     if sys.platform == "win32":
-        destino = os.path.join("dist", "Klar-Windows")
+        destino = os.path.join("dist", f"Klar-{config.VERSAO}-Windows")
         shutil.make_archive(destino, "zip", "dist", "Klar")
         return destino + ".zip"
     if sys.platform == "darwin":
-        destino = os.path.join("dist", f"Klar-macOS-{ARQ}.dmg")
+        destino = os.path.join("dist", f"Klar-{config.VERSAO}-macOS-{'AppleSilicon' if ARQ == 'arm64' else 'Intel'}.dmg")
         if os.path.exists(destino):
             os.remove(destino)
         subprocess.run(["hdiutil", "create", "-volname", "Klar", "-srcfolder", os.path.join("dist", "Klar.app"),
                         "-ov", "-format", "UDZO", destino], check=True)
         return destino
-    destino = os.path.join("dist", f"Klar-Linux-{ARQ}.tar.gz")
+    destino = os.path.join("dist", f"Klar-{config.VERSAO}-Linux-{ARQ}.tar.gz")
     shutil.copy(os.path.join("icons", "klar.png"), os.path.join("dist", "Klar", "klar.png"))
     with open(os.path.join("dist", "Klar", "Klar.desktop"), "w", encoding="utf-8") as f:
         f.write("[Desktop Entry]\nType=Application\nName=Klar\nComment=Tradutor ao vivo EN-PT\n"
