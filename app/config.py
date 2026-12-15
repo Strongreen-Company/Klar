@@ -1,4 +1,6 @@
 """Pastas do app, detecção de rede e preparação automática dos modelos."""
+import functools
+import gc
 import glob
 import os
 import sys
@@ -26,6 +28,26 @@ TERMOS_TECNICOS = [
     "timeout", "bug", "debug", "login", "logout", "firewall", "serverless", "upload", "download",
     "token", "pentest", "fuzzing", "proxy", "pull request", "Docker", "Kubernetes", "GitHub",
 ]
+
+
+def liberar_tk():
+    """Solta, na thread principal, as janelas do Tk que já foram fechadas.
+
+    O Tk só pode ser desmontado pela thread que o criou. Se o coletor de lixo do Python limpar uma janela antiga
+    dentro de OUTRA thread (a de áudio, a da legenda...), o Tcl derruba o programa com "Tcl_AsyncDelete: async
+    handler deleted by the wrong thread" (no Windows: Klar.exe parou de funcionar, tcl86t.dll). Por isso toda função
+    que cria uma janela usa @libera_tk, que faz essa limpeza logo depois, ainda na thread principal."""
+    gc.collect()
+
+
+def libera_tk(funcao):
+    @functools.wraps(funcao)
+    def interna(*args, **kw):
+        try:
+            return funcao(*args, **kw)
+        finally:
+            liberar_tk()
+    return interna
 
 
 def data_dir():

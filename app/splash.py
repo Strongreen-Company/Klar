@@ -49,6 +49,7 @@ class _Espelho:
         return False
 
 
+@config.libera_tk
 def rodar(funcao, titulo="Preparando o Klar..."):
     """Executa funcao() numa thread enquanto mostra a janela. Devolve o resultado ou repete a exceção
     (inclusive SystemExit, que o app usa para mensagens de erro)."""
@@ -96,6 +97,7 @@ def rodar(funcao, titulo="Preparando o Klar..."):
             while True:
                 m = fila.get_nowait()
                 if m is None:
+                    barra.stop()                      # sem isso o Tk ainda agenda a barra depois de fechar
                     root.destroy()
                     return
                 msg.config(text=m[:160])

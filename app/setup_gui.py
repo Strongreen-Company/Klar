@@ -110,6 +110,7 @@ def _resumo_regiao(reg):
     return f"{w} x {h} px, em ({l}, {t})"
 
 
+@config.libera_tk
 def perguntar(s, tem_chave, saidas, entradas):
     """Mostra a janela. Devolve o dicionário de configurações, ou None se cancelou."""
     import itertools

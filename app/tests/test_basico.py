@@ -119,3 +119,31 @@ class Legenda(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JanelaDePreparacao(unittest.TestCase):
+    """Regressão: duas janelinhas "Preparando" seguidas e depois uma coleta de lixo em outra thread derrubavam o app
+    (Windows: Klar.exe parou de funcionar, tcl86t.dll; "Tcl_AsyncDelete: async handler deleted by the wrong thread")."""
+
+    def test_tk_nao_trava_com_coleta_em_outra_thread(self):
+        import subprocess
+        import textwrap
+        try:
+            import tkinter
+            tkinter.Tk().destroy()
+        except Exception:  # noqa: BLE001
+            self.skipTest("sem tkinter ou sem tela (ex.: Linux sem display)")
+        aqui = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        codigo = textwrap.dedent(f"""
+            import gc, sys, threading, time
+            sys.path.insert(0, {aqui!r})
+            import splash
+            for _ in range(2):
+                splash.rodar(lambda: (print("baixando"), time.sleep(0.4)))
+            t = threading.Thread(target=lambda: [gc.collect() for _ in range(3)])
+            t.start(); t.join()
+            print("OK")
+        """)
+        r = subprocess.run([sys.executable, "-c", codigo], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
+        self.assertIn("OK", r.stdout)

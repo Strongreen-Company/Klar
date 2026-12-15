@@ -387,6 +387,7 @@ def _normalizar_regiao(r):
     return None
 
 
+@config.libera_tk
 def _fatal(msg):
     print(msg, file=sys.stderr)
     if getattr(sys, "frozen", False) or not sys.stdin or not sys.stdin.isatty():

@@ -403,6 +403,7 @@ def regiao_de_texto(txt):
     return {"left": l, "top": t, "width": w, "height": h}
 
 
+@config.libera_tk
 def selecionar_regiao(pai=None):
     """Abre uma foto da tela; você arrasta um retângulo em volta da legenda. Devolve dict ou None."""
     import base64

@@ -27,7 +27,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 os.chdir(AQUI)
 
 PACOTES = ["faster_whisper", "ctranslate2", "argostranslate", "sentencepiece", "minisbd",
-           "piper", "onnxruntime", "soundcard", "miniaudio", "edge_tts", "openai", "av", "tokenizers",
+           "piper", "piper_tts", "onnxruntime", "soundcard", "miniaudio", "edge_tts", "openai", "av", "tokenizers",
            "mss", "PIL", "winocr", "pytesseract", "dotenv"]
 MODULOS = ["overlay", "config", "setup_gui", "preparar", "legendas_tela", "splash", "audio", "engines"]
 
