@@ -80,7 +80,7 @@ Veja `COMO-COMPILAR.txt`. Arquivos principais: `content.js` (lê a legenda, trad
 ## Antes de publicar nas lojas
 
 - **`LICENSE`:** é o texto do Laut com o nome trocado; revise.
-- **ID do Firefox** (`build.mjs`): `contato@strongreen.com`; o ID não pode mudar depois de publicado.
+- **ID do Firefox** (`build.mjs`): `klar-legenda@strongreen.com`; o ID não pode mudar depois de publicado.
 - **Justificativa de permissões** (Chrome Web Store): o Klar lê só o elemento escolhido nos sites listados; a política
   está em `politica-de-privacidade-klar.html` (publique em uma URL e informe no cadastro).
 - **Sites:** para acrescentar um site, edite `host_permissions` e `content_scripts.matches` no `manifest.json`.

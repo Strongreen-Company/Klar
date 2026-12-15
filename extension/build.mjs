@@ -38,7 +38,7 @@ ff.content_security_policy = { extension_pages: "script-src 'self' 'wasm-unsafe-
 ff.background = { scripts: ["tts-compat.js", "bergamot-engine.js", "fala.js", "background.js"] }; // Firefox: página de eventos
 ff.browser_specific_settings = {
   gecko: {
-    id: "contato@strongreen.com",
+    id: "klar-legenda@strongreen.com",
     strict_min_version: "140.0", // data_collection_permissions (o Klar não coleta dados)
     data_collection_permissions: { required: ["none"] },
   },

@@ -59,7 +59,7 @@ to settle before speaking. Technical terms (endpoint, API, upload, token…) sta
 - **Prática de dados:** não coleta nem vende dados; marque "não coleta" nas declarações.
 
 ## Firefox (addons.mozilla.org)
-- ID: `contato@strongreen.com` (não pode mudar depois de publicado). Dados coletados: nenhum.
+- ID: `klar-legenda@strongreen.com` (não pode mudar depois de publicado). Dados coletados: nenhum.
 - Anexe `Klar-<versão>-Codigo-Fonte.zip` como código-fonte; as instruções de build estão em `COMO-COMPILAR.txt`.
 - Os modelos do Bergamot são baixados dos servidores da Mozilla na primeira tradução (declarado em `host_permissions`).
 
