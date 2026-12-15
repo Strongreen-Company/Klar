@@ -44,6 +44,10 @@ A lista padrão está em `termos.js` e você pode acrescentar os seus no painel.
 
 (Não conflitam com os do Laut: `Alt+Shift+L`, `P` e `S`. Dá para mudar em `chrome://extensions/shortcuts`.)
 
+## Instalar
+
+Pelas lojas: [Chrome / Edge](https://chromewebstore.google.com/detail/khdjjdiblkpnmhknpaphccklhgjdcnjc/) · [Firefox](https://addons.mozilla.org/pt-BR/firefox/addon/klar/).
+
 ## Instalar para testar
 
 - **Chrome / Edge:** baixe `Klar-*-Extensao-Chrome.zip` em [Releases](https://github.com/Strongreen-Company/Klar/releases/latest), descompacte, abra `chrome://extensions`, ligue o *Modo do desenvolvedor* e

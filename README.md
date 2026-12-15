@@ -14,6 +14,8 @@ Ele ouve (ou lê a legenda), traduz no seu computador e **fala** no seu fone.
 ![Plataformas](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Chrome%20%C2%B7%20Firefox-23190a)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-source--available-FBAD18?labelColor=23190a)](LICENSE)
 
+[**🧩 Instalar no Chrome**](https://chromewebstore.google.com/detail/khdjjdiblkpnmhknpaphccklhgjdcnjc/) &nbsp;·&nbsp; [**🦊 Instalar no Firefox**](https://addons.mozilla.org/pt-BR/firefox/addon/klar/)
+
 <sub>*Klar* é "claro" em alemão (lê-se "clar") · by Ströngreen</sub>
 
 <img src="assets/banner.png" alt="Klar: a legenda vira voz, em português" width="800">
@@ -41,8 +43,8 @@ Pegue a versão do seu sistema na página de [**Releases**](https://github.com/S
 | 🍎 **macOS** (chip M) | `Klar-<versão>-macOS-AppleSilicon.dmg` | Arraste para *Aplicativos* |
 | 🍎 **macOS** (Intel) | `Klar-<versão>-macOS-Intel.dmg` | Arraste para *Aplicativos* |
 | 🐧 **Linux** | `Klar-<versão>-Linux-x64.tar.gz` | `tar xzf Klar-*-Linux-x64.tar.gz && ./Klar/Klar` |
-| 🧩 **Chrome / Edge** | `Klar-<versão>-Extensao-Chrome.zip` | Veja [extensão](#-extensão-para-o-navegador) |
-| 🦊 **Firefox** | `Klar-<versão>-Extensao-Firefox.zip` | Veja [extensão](#-extensão-para-o-navegador) |
+| 🧩 **Chrome / Edge** | [Chrome Web Store](https://chromewebstore.google.com/detail/khdjjdiblkpnmhknpaphccklhgjdcnjc/) | Clique em *Usar no Chrome* |
+| 🦊 **Firefox** | [addons.mozilla.org](https://addons.mozilla.org/pt-BR/firefox/addon/klar/) | Clique em *Adicionar ao Firefox* |
 
 > **Primeira abertura.** Os apps ainda não são assinados digitalmente, então o sistema pode avisar:
 > no **Windows**, *Mais informações → Executar assim mesmo*; no **macOS**, botão direito → *Abrir*.
@@ -80,6 +82,8 @@ Guia completo (modo Zoom, precisão, erro 429 do Hugging Face, linha de comando)
 
 ## 🧩 Extensão para o navegador
 
+**Instale pela loja:** [Chrome / Edge](https://chromewebstore.google.com/detail/khdjjdiblkpnmhknpaphccklhgjdcnjc/) · [Firefox](https://addons.mozilla.org/pt-BR/firefox/addon/klar/)
+
 1. Abra a página com a legenda (Meet, Teams, YouTube, Zoom web).
 2. Clique no ícone do Klar → **Escolher a legenda** e clique sobre ela (Shift+clique para juntar linhas separadas).
 3. O que aparecer a partir de agora é traduzido e falado. O que já estava na tela não é repetido.
@@ -92,7 +96,7 @@ Guia completo (modo Zoom, precisão, erro 429 do Hugging Face, linha de comando)
 
 A tradução roda **no seu computador**: Translator API do Chrome (138+) ou Bergamot em WebAssembly no Firefox.
 
-**Instalar o `.zip` do release para testar**
+**Para testar uma versão do release** (`Klar-<versão>-Extensao-Chrome.zip` / `-Firefox.zip`, em [Releases](https://github.com/Strongreen-Company/Klar/releases/latest))
 
 - **Chrome / Edge:** descompacte, abra `chrome://extensions`, ative o *Modo do desenvolvedor* → *Carregar sem compactação*.
 - **Firefox:** `about:debugging#/runtime/this-firefox` → *Carregar extensão temporária…* → escolha o `manifest.json` da pasta descompactada.
