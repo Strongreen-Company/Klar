@@ -1,0 +1,19 @@
+Arquivos de terceiros usados na tradução local do Laut no Firefox
+==================================================================
+Projeto : bergamot-translator (Mozilla / Projeto Bergamot), compilado para WebAssembly
+Pacote  : @browsermt/bergamot-translator 0.4.9 (npm) — https://www.npmjs.com/package/@browsermt/bergamot-translator
+Código  : https://github.com/browsermt/bergamot-translator
+Licença : MPL-2.0 (texto em LICENSE-MPL-2.0.txt)
+
+Arquivos copiados SEM alteração do pacote npm:
+  bergamot-translator-worker.js
+  bergamot-translator-worker.wasm
+  translator-worker.js
+
+laut-worker.js é código do Laut (carrega os arquivos acima).
+Para conferir: baixe o pacote npm acima (npm pack @browsermt/bergamot-translator@0.4.9)
+e compare os arquivos da pasta worker/ (sha256 abaixo).
+
+  748b2418418a2ffc6e70721aeb10098d8e6fb589ea156b91f4ae8bc3490d8f7a  bergamot/bergamot-translator-worker.js
+  95a2b58dd6773bf1b3f345d71f9149928b9f75f4ec9c9064c0b3e42c298671b2  bergamot/bergamot-translator-worker.wasm
+  90257af9ee0758983501bdce77ca7ec168cd7360d4689298c20a81b0251d6b62  bergamot/translator-worker.js

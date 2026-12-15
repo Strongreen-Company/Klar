@@ -1,0 +1,7 @@
+# Dependências mínimas (o lançador / preparar.py instala sozinho o que cada modo precisa)
+soundcard>=0.4.5
+numpy
+python-dotenv
+openai>=1.40
+edge-tts>=6.1
+miniaudio>=1.60

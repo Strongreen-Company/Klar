@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Cenas das imagens das lojas. Abra cena.html#1 ... #5 (capturas), #marquee ou #small. Renderizadas por ../gerar-imagens.mjs -->
+<link rel="stylesheet" href="../../popup.css">
+<style>
+:root{--amber:#fbad18;--ink:#1d1708;--paper:#f4f3f0}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{width:auto;background:#fff;color:var(--ink)}
+.cena{position:relative;overflow:hidden;display:none}
+.cena.on{display:block}
+#c1,#c2,#c3,#c4,#c5{width:1280px;height:800px}
+#marquee{width:1400px;height:560px;background:var(--amber)}
+#small{width:440px;height:280px;background:var(--amber)}
+
+/* ---- páginas falsas ---- */
+.meet{background:#202124;color:#e8eaed}
+.meet .grade{position:absolute;inset:220px 26px 190px 26px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:14px;right:370px}
+.tile{border-radius:14px;background:#3c4043;display:flex;align-items:center;justify-content:center;position:relative}
+.tile b{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:600;color:#fff}
+.tile span{position:absolute;left:12px;bottom:10px;font-size:14px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}
+.tile.fala{outline:3px solid #8ab4f8}
+.barra{position:absolute;left:0;right:0;bottom:0;height:76px;background:#202124;display:flex;align-items:center;justify-content:center;gap:14px}
+.barra i{width:48px;height:48px;border-radius:50%;background:#3c4043}
+.barra i.r{background:#ea4335;width:64px;border-radius:24px}
+.legenda{position:absolute;left:40px;width:calc(100% - 450px);bottom:92px;text-align:center;font-size:25px;line-height:1.35;color:#fff}
+.legenda .quem{display:block;font-size:15px;color:#bdc1c6;margin-bottom:4px}
+.legenda .txt{display:inline-block;background:rgba(0,0,0,.78);padding:8px 16px;border-radius:8px}
+.escolhida{outline:3px solid var(--amber);outline-offset:6px;background:rgba(251,173,24,.18);border-radius:10px}
+.toast{position:absolute;left:calc(50% - 185px);top:166px;border:2px solid var(--amber);transform:translateX(-50%);background:#101114;color:var(--amber);font:600 16px/1.3 system-ui;padding:10px 18px;border-radius:8px;white-space:nowrap}
+
+.yt{background:#fff;color:#0f0f0f}
+.yt .topo{height:60px;border-bottom:1px solid #e5e5e5;display:flex;align-items:center;padding:0 24px;gap:10px;font-weight:700;font-size:20px}
+.yt .topo i{display:inline-block;width:34px;height:24px;background:#f00;border-radius:7px}
+.yt .video{position:absolute;left:24px;top:84px;width:830px;height:468px;border-radius:14px;background:linear-gradient(135deg,#1f2a44,#0d1220 60%,#2a1b3d);display:flex;align-items:flex-end;justify-content:center}
+.yt .video .legenda{position:static;width:auto;margin-bottom:34px;font-size:23px}
+.yt h3{position:absolute;left:24px;top:566px;margin:0;font-size:22px;width:830px;line-height:1.3}
+.yt p.can{position:absolute;left:24px;top:640px;margin:0;color:#606060;font-size:15px}
+
+/* ---- painel (popup real, em escala) ---- */
+.painel{position:absolute;width:340px;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);background:var(--paper)}
+.painel .moldura{width:340px}
+.painel header{padding:14px 16px 12px}
+.painel .cortar{overflow:hidden}
+.painel{color:var(--text);--bg:#f4f3f0;--surface:#fff;--text:#1d1708;--muted:#6b665a;--line:#dedbd3}
+.painel select{appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d1708' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+.painel main{padding:12px}
+.painel footer{padding-top:4px}
+
+/* ---- cartões de destaque ---- */
+.destaque{position:absolute;background:var(--amber);color:var(--ink);border-radius:18px;padding:22px 26px;font-size:31px;line-height:1.14;font-weight:800;letter-spacing:-.4px}
+.destaque small{display:block;margin-top:10px;font-size:16px;font-weight:600;letter-spacing:0;line-height:1.35}
+.cartao{position:absolute;background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:26px 30px}
+.cartao .en{font-size:25px;line-height:1.4;color:#5b564a}
+.cartao .pt{font-size:28px;line-height:1.4;font-weight:600;margin-top:16px;padding-top:16px;border-top:2px dashed #dedbd3}
+.termo{background:var(--amber);padding:1px 7px;border-radius:6px;font-weight:700}
+.rot{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6a1a;margin-bottom:6px}
+
+/* ---- marca ---- */
+.marca{display:flex;align-items:center;gap:18px}
+.marca svg{display:block}
+.marca b{font-size:var(--w,120px);line-height:1;font-weight:800;letter-spacing:-.04em}
+
+/* ---- atalhos ---- */
+.c5{background:#1b1710;color:#f6f1e7}
+.c5>h2{position:absolute;left:80px;top:80px;margin:0;font-size:56px;font-weight:800;letter-spacing:-1px;line-height:1.1;width:760px}
+.c5>h2 em{font-style:normal;color:var(--amber)}
+.atalho{position:absolute;left:80px;display:flex;align-items:center;gap:28px}
+.atalho .teclas{display:flex;gap:10px;min-width:350px}
+.atalho kbd{font:700 30px "Segoe UI",system-ui;background:#2b251a;border:2px solid #4a4130;border-bottom-width:5px;border-radius:12px;padding:10px 20px;color:var(--amber)}
+.atalho span{font-size:30px;font-weight:600}
+.c5 .painel{right:80px;top:70px}
+</style></head>
+<body>
+
+<template id="marcaSvg">
+<svg viewBox="0 0 128 128" width="100%" height="100%"><path fill="#23190A" d="M36 6h56a22 22 0 0 1 22 22v44a22 22 0 0 1-22 22H62l-26 24V94a22 22 0 0 1-22-22V28A22 22 0 0 1 36 6z" transform="translate(0 4)"/><g fill="none" stroke="#FBAD18" stroke-width="12" stroke-linecap="round"><path d="M44 36v36"/><path d="M46 57 79 37"/><path d="M46 57 81 76"/></g></svg>
+</template>
+
+<template id="painelHtml">
+<div class="moldura">
+<header><div class="top"><h1>Klar</h1><label class="switch"><span class="trilho" style="background:var(--ink)"><i style="transform:translateX(16px);background:var(--amber)"></i></span><span class="rotulo">Falando</span></label></div>
+<p id="status">Falando a legenda escolhida</p></header>
+<main>
+<section class="card"><h2>Legenda da página</h2><div class="linha-botoes"><button class="principal">Escolher a legenda</button><button class="leve">Limpar</button></div></section>
+<section class="card"><h2>Idiomas</h2>
+<label class="campo">A legenda está em<select><option>Inglês</option></select></label>
+<label class="campo">Falar em<select><option>Português</option></select></label>
+<p class="note">Tradução no seu computador, sem enviar texto para fora.</p></section>
+<section class="card"><h2>Voz</h2>
+<label class="campo">Voz<select><option>Voz automática (português, BR)</option></select></label>
+<label class="campo">Velocidade <output>1,1×</output><input type="range" min="0.6" max="2" step="0.05" value="1.1"></label>
+<label class="campo">Volume <output>100%</output><input type="range" min="0" max="1" step="0.05" value="1"></label></section>
+<section class="card"><h2>Termos técnicos</h2><label class="check"><input type="checkbox" checked> Manter em inglês (endpoint, API, upload, token…)</label></section>
+</main>
+<footer><p class="keys"><kbd>Alt+Shift+K</kbd> ligar/desligar &nbsp; <kbd>Alt+Shift+C</kbd> escolher</p><p class="by">by <a>Ströngreen</a></p></footer>
+</div>
+</template>
+
+<!-- 1: reunião -->
+<section class="cena meet" id="c1">
+  <div class="grade"><div class="tile fala"><b style="background:#e8710a">M</b><span>Maria</span></div><div class="tile"><b style="background:#1a73e8">J</b><span>João</span></div><div class="tile"><b style="background:#188038">A</b><span>Ana</span></div><div class="tile"><b style="background:#9334e6">R</b><span>Rafael</span></div><div class="tile"><b style="background:#d93025">L</b><span>Lia</span></div><div class="tile"><b style="background:#007b83">V</b><span>Você</span></div></div>
+  <div class="legenda"><span class="quem">Maria</span><span class="txt escolhida">So the endpoint returns a JSON payload with the token.</span></div>
+  <div class="barra"><i></i><i></i><i></i><i class="r"></i></div>
+  <div class="painel" style="right:26px;top:26px" data-painel></div>
+  <div class="destaque" style="left:40px;top:40px;width:690px;font-size:38px">Ouve a legenda da reunião e fala em português<small>Meet, Teams, YouTube e Zoom no navegador</small></div>
+</section>
+
+<!-- 2: escolher -->
+<section class="cena meet" id="c2">
+  <div class="grade"><div class="tile"><b style="background:#e8710a">M</b><span>Maria</span></div><div class="tile fala"><b style="background:#1a73e8">J</b><span>João</span></div><div class="tile"><b style="background:#188038">A</b><span>Ana</span></div><div class="tile"><b style="background:#9334e6">R</b><span>Rafael</span></div><div class="tile"><b style="background:#d93025">L</b><span>Lia</span></div><div class="tile"><b style="background:#007b83">V</b><span>Você</span></div></div>
+  <div class="toast">Clique na legenda que o site mostra · Esc cancela</div>
+  <div class="legenda"><span class="quem">João</span><span class="txt escolhida" style="background:rgba(251,173,24,.28);outline-style:solid">Let's open a pull request before the deploy.</span></div>
+  <div class="barra"><i></i><i></i><i></i><i class="r"></i></div>
+  <div class="destaque" style="left:40px;top:40px;width:690px;font-size:38px">Escolha a legenda com um clique<small>Várias linhas? Shift+clique em cada uma e Enter</small></div>
+</section>
+
+<!-- 3: idiomas, YouTube -->
+<section class="cena yt" id="c3">
+  <div class="topo"><i></i>YouTube</div>
+  <div class="video"><div class="legenda"><span class="txt escolhida">The browser translates everything on your computer.</span></div></div>
+  <h3>How cloud-native teams ship faster</h3><p class="can">Aulas e palestras em inglês, em português</p>
+  <div class="painel" style="right:36px;top:-210px" data-painel></div>
+  <div class="destaque" style="right:36px;bottom:36px;width:340px">Tradução no seu computador<small>Chrome (Translator API) ou Firefox (Bergamot)</small></div>
+</section>
+
+<!-- 4: termos -->
+<section class="cena" id="c4" style="background:var(--amber)">
+  <div class="cartao" style="left:70px;top:90px;width:760px">
+    <div class="rot">Legenda (inglês)</div>
+    <div class="en">Call the <span class="termo">endpoint</span> with your <span class="termo">API</span> <span class="termo">token</span> and check the <span class="termo">JSON</span>.</div>
+    <div class="rot" style="margin-top:22px">Klar fala (português)</div>
+    <div class="pt" style="margin-top:0;border-top:0;padding-top:0">Chame o <span class="termo">endpoint</span> com o seu <span class="termo">token</span> da <span class="termo">API</span> e confira o <span class="termo">JSON</span>.</div>
+  </div>
+  <div style="position:absolute;left:70px;top:470px;font-size:58px;line-height:1.08;font-weight:800;letter-spacing:-1.2px;width:760px">Termos técnicos ficam em inglês<div style="font-size:23px;font-weight:600;letter-spacing:0;margin-top:16px;line-height:1.4">endpoint, API, upload, deploy, pull request… e os termos que você acrescentar.</div></div>
+  <div class="painel" style="right:60px;top:-330px" data-painel></div>
+</section>
+
+<!-- 5: atalhos -->
+<section class="cena c5" id="c5">
+  <h2>Tudo no <em>teclado</em>,<br>sem tirar o foco da reunião</h2>
+  <div class="atalho" style="top:330px"><div class="teclas"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>K</kbd></div><span>Liga ou desliga a fala</span></div>
+  <div class="atalho" style="top:450px"><div class="teclas"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>C</kbd></div><span>Escolhe a legenda</span></div>
+  <div class="atalho" style="top:570px"><div class="teclas"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>X</kbd></div><span>Para a fala agora</span></div>
+  <div class="painel" style="right:80px;top:70px" data-painel></div>
+</section>
+
+<!-- marquee 1400x560 -->
+<section class="cena" id="marquee">
+  <div style="position:absolute;left:80px;top:96px" class="marca"><div data-marca style="width:112px;height:112px"></div><b style="--w:150px">Klar</b></div>
+  <div style="position:absolute;left:80px;top:268px;font-size:37px;font-weight:800;letter-spacing:-.6px;width:600px;white-space:nowrap;line-height:1.15">A legenda vira voz, em português</div>
+  <div style="position:absolute;left:80px;top:350px;font-size:27px;font-weight:700;line-height:1.5">Fala a legenda de reuniões e vídeos<br>Tradução no seu computador<br>Termos técnicos em inglês</div>
+  <div style="position:absolute;left:80px;top:490px;font-size:23px;font-weight:700">by Ströngreen</div>
+  <div class="cartao" style="left:700px;top:150px;width:300px;padding:24px 26px"><div class="en" style="font-size:19px">So the <span class="termo">endpoint</span> returns a <span class="termo">JSON</span> payload.</div><div class="pt" style="font-size:22px;margin-top:12px;padding-top:12px">Então o <span class="termo">endpoint</span> devolve um <span class="termo">JSON</span> com os dados.</div></div>
+  <div class="painel" style="right:46px;top:66px" data-painel></div>
+</section>
+
+<!-- small 440x280 -->
+<section class="cena" id="small">
+  <div style="position:absolute;left:28px;top:34px" class="marca"><div data-marca style="width:46px;height:46px"></div><b style="--w:62px">Klar</b></div>
+  <div style="position:absolute;left:28px;top:112px;font-size:21px;font-weight:800;line-height:1.2;width:190px;letter-spacing:-.3px">A legenda vira voz, em português</div>
+  <div style="position:absolute;left:28px;top:232px;font-size:14px;font-weight:700">by Ströngreen</div>
+  <div class="painel" style="left:236px;top:22px;transform:scale(.62);transform-origin:top left"  data-painel></div>
+</section>
+
+<script>
+const h = (location.hash || "#1").slice(1);
+const nomes = { "1":"c1","2":"c2","3":"c3","4":"c4","5":"c5", marquee:"marquee", small:"small" };
+document.getElementById(nomes[h]).classList.add("on");
+document.querySelectorAll("[data-painel]").forEach(e => e.append(document.getElementById("painelHtml").content.cloneNode(true)));
+document.querySelectorAll("[data-marca]").forEach(e => e.append(document.getElementById("marcaSvg").content.cloneNode(true)));
+</script>
+</body></html>

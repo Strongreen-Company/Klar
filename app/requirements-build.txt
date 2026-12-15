@@ -1,0 +1,10 @@
+# Tudo o que o app empacotado leva dentro (modos online, offline e legenda do Zoom)
+-r requirements.txt
+faster-whisper
+argostranslate
+piper-tts
+mss
+Pillow
+pytesseract
+winocr; sys_platform == "win32"
+pyinstaller>=6.6

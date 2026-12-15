@@ -1,0 +1,33 @@
+KLAR 2.0.0 — BUILD INSTRUCTIONS / COMO GERAR OS PACOTES
+=======================================================
+
+Requirements / Requisitos
+  Node.js 18 or newer (tested with 22). No npm dependencies, no network needed.
+
+Steps / Passos
+  1. Unzip this source archive.
+  2. In the extracted folder run:   node build.mjs
+  3. The Chrome package is created in  dist/chrome/  and the Firefox one in  dist/firefox/.
+  4. (Easy way: `node empacotar.mjs` builds and creates the three .zip files in dist/.)
+     Or zip the CONTENTS of each folder (manifest.json at the zip root):
+       cd dist/chrome  && zip -r -X ../klar-chrome-2.0.0.zip .
+       cd dist/firefox && zip -r -X ../klar-firefox-2.0.0.zip .
+  5. Tests (optional):   node testes/rodar.mjs
+
+What build.mjs does / O que o build.mjs faz
+  It only copies the files listed in it and writes a manifest.json per browser from manifest.json:
+  for Firefox it removes the "tts" permission, sets background.scripts, adds the Mozilla model servers to
+  host_permissions, a CSP allowing 'wasm-unsafe-eval' and browser_specific_settings.gecko. It does not minify,
+  bundle, transpile or generate any JavaScript. All .js files in the package are the readable files of this archive.
+
+Third-party code / Código de terceiros  (Firefox package only / só no pacote do Firefox)
+  bergamot/bergamot-translator-worker.js
+  bergamot/bergamot-translator-worker.wasm
+  bergamot/translator-worker.js
+    Unmodified files from the npm package @browsermt/bergamot-translator 0.4.9 (folder worker/),
+    license MPL-2.0 (bergamot/LICENSE-MPL-2.0.txt). Upstream source:
+    https://github.com/browsermt/bergamot-translator
+    Verify with:  npm pack @browsermt/bergamot-translator@0.4.9
+    The sha256 of the three files are in bergamot/LEIAME.txt. The .wasm is compiled by the
+    upstream project; it is not built from source here.
+  bergamot/laut-worker.js is Laut code (does not modify the files above).
