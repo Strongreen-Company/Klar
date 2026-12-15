@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Klar — fala a legenda",
-  "version": "1.0.0",
-  "description": "Fala em voz alta a legenda de reuniões e vídeos no navegador, traduzindo no seu computador.",
+  "name": "__MSG_extName__",
+  "default_locale": "en",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
   "homepage_url": "https://www.strongreen.com",
   "minimum_chrome_version": "105",
   "permissions": [
@@ -32,7 +33,7 @@
         "*://teams.cloud.microsoft/*",
         "*://*.youtube.com/*"
       ],
-      "js": ["rastreador.js", "termos.js", "content.js"],
+      "js": ["i18n.js", "rastreador.js", "termos.js", "content.js"],
       "all_frames": true,
       "run_at": "document_idle"
     }
@@ -44,15 +45,15 @@
   "commands": {
     "alternar": {
       "suggested_key": { "default": "Alt+Shift+K" },
-      "description": "Ligar ou desligar a fala da legenda"
+      "description": "__MSG_cmdAlternar__"
     },
     "escolher": {
       "suggested_key": { "default": "Alt+Shift+C" },
-      "description": "Escolher a legenda na página"
+      "description": "__MSG_cmdEscolher__"
     },
     "parar": {
       "suggested_key": { "default": "Alt+Shift+X" },
-      "description": "Parar a fala agora"
+      "description": "__MSG_cmdParar__"
     }
   },
   "icons": {

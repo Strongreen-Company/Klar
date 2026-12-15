@@ -3,19 +3,20 @@
  * traduz o texto novo no seu computador (se pedido), mantém os termos técnicos em inglês e manda o background falar. */
 (() => {
   "use strict";
-  if (window.__klarContent || !globalThis.KlarRastreador || !globalThis.KlarTermos) return;
+  if (window.__klarContent || !globalThis.KlarRastreador || !globalThis.KlarTermos || !globalThis.klarI18n) return;
   window.__klarContent = true;
 
   const api = globalThis.browser || globalThis.chrome;
   const IS_FF = /Firefox\//.test(navigator.userAgent);
   const { Rastreador } = globalThis.KlarRastreador;
   const { ProtetorTermos, TERMOS_TECNICOS } = globalThis.KlarTermos;
+  const T = globalThis.klarI18n.t;                        // textos no idioma do navegador (i18n.js)
   const AMARELO = "#FBAD18";
   const CHAVE = "klar";                                   // configurações gerais (o painel grava)
   const chaveSel = "klar_sel:" + location.hostname;       // legenda escolhida, por site (cada frame cuida da sua)
   const padrao = {
     ativo: true, taxa: 1.1, volume: 1, estavel: 1.0,
-    origem: "", destino: "pt",                            // origem "" = já está no idioma que será falado
+    origem: "", destino: globalThis.klarI18n.idiomaPadrao(), // origem "" = já está no idioma que será falado
     manterTermos: true, glossario: "",
   };
 
@@ -39,10 +40,10 @@
   // ---------- tradução (no computador) ----------
   // Chrome: Translator API, direto na página. Firefox: Bergamot, que roda no background (pedimos por mensagem).
   const MSG_TRADUCAO = {
-    "needs-download": "Klar: falta baixar o idioma de tradução. Abra o painel do Klar e clique em “Baixar idioma”.",
-    "unavailable": "Klar: este par de idiomas não está disponível no seu computador.",
-    "no-api": "Klar: o tradutor do Chrome não está disponível aqui (precisa do Chrome 138+ no computador e de página https).",
-    "failed": "Klar: a tradução falhou. Tente de novo.",
+    "needs-download": () => T("avBaixar"),
+    "unavailable": () => T("avIndisponivel"),
+    "no-api": () => T("avSemApi"),
+    "failed": () => T("avFalhou"),
   };
   let trader = null, trChave = "", trErro = "", trProxima = 0, trAvisoEm = 0;
 
@@ -117,7 +118,7 @@
   function avisarTraducao() {
     if (Date.now() - trAvisoEm < 30000) return;
     trAvisoEm = Date.now();
-    aviso(MSG_TRADUCAO[trErro] || MSG_TRADUCAO.failed);
+    aviso((MSG_TRADUCAO[trErro] || MSG_TRADUCAO.failed)());
   }
 
   // Uma frase por vez, na ordem em que apareceram (a tradução é assíncrona)
@@ -239,7 +240,7 @@
     let dica = null;
     if (window === window.top) {
       dica = document.createElement("div");
-      dica.textContent = "Klar: clique na legenda. Shift+clique adiciona mais uma, Enter termina, Backspace desfaz. ↑ escolhe o elemento de fora, Esc cancela.";
+      dica.textContent = T("dicaSeletor");
       dica.style.cssText = "all:initial;position:fixed;z-index:2147483647;left:50%;top:14px;transform:translateX(-50%);" +
         `background:#101114;color:${AMARELO};font:600 14px/1.3 system-ui,sans-serif;padding:8px 14px;border-radius:8px;` +
         `border:2px solid ${AMARELO};pointer-events:none;max-width:80vw;text-align:center`;
@@ -277,7 +278,7 @@
       const n = consulta(sel).length;
       pararSeletor();
       api.storage.local.set({ [chaveSel]: sel, klar_picker_fim: Date.now() });
-      aviso(`Klar: legenda escolhida (${n} elemento${n === 1 ? "" : "s"}). A partir de agora o que aparecer nela será falado.`);
+      aviso(n === 1 ? T("escolhidaUm") : T("escolhidaVarios", { n }));
     };
 
     const bloquear = (e) => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); };

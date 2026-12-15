@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Klar — lee los subtítulos en voz alta",
+    "description": "Nome da extensão"
+  },
+  "extDescription": {
+    "message": "Lee en voz alta los subtítulos de reuniones y vídeos, traduciendo en tu ordenador. Los términos técnicos siguen en inglés.",
+    "description": "Resumo da extensão (até 132 caracteres)"
+  },
+  "cmdAlternar": {
+    "message": "Activar o desactivar la voz de los subtítulos",
+    "description": "Atalho Alt+Shift+K"
+  },
+  "cmdEscolher": {
+    "message": "Elegir los subtítulos en la página",
+    "description": "Atalho Alt+Shift+C"
+  },
+  "cmdParar": {
+    "message": "Parar la voz ahora",
+    "description": "Atalho Alt+Shift+X"
+  }
+}

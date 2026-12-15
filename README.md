@@ -6,7 +6,8 @@
 
 ### A legenda vira voz, em português.
 
-Tradutor ao vivo **inglês → português do Brasil** para reuniões, aulas e vídeos.
+Tradutor ao vivo para reuniões, aulas e vídeos, com foco em **inglês → português do Brasil**. A extensão também traduz entre
+12 idiomas e tem o painel em 8 (veja [Idiomas](#-idiomas)).
 Ele ouve (ou lê a legenda), traduz no seu computador e **fala** no seu fone.
 
 [![Release](https://img.shields.io/github/v/release/Strongreen-Company/Klar?color=FBAD18&label=vers%C3%A3o&labelColor=23190a)](https://github.com/Strongreen-Company/Klar/releases/latest)
@@ -111,6 +112,15 @@ Detalhes e limitações: [`extension/README.md`](extension/README.md).
   <img src="extension/store/screenshot-4.png" width="48%" alt="Termos técnicos em inglês">
   <img src="extension/store/screenshot-5.png" width="48%" alt="Atalhos de teclado">
 </p>
+
+## 🌐 Idiomas
+
+- **Extensão:** a legenda e a fala podem estar em português, inglês, espanhol, francês, alemão, italiano, japonês, coreano,
+  chinês, russo, árabe ou hindi. Quando não há modelo direto para um par, o Firefox traduz passando pelo inglês; no Chrome
+  vale o que a Translator API oferece, e o painel avisa quando um par não está disponível.
+- **Painel da extensão:** segue o idioma do navegador, em português, inglês, espanhol, francês, alemão, italiano, russo e chinês (simplificado).
+  Em qualquer outro idioma aparece em inglês. O nome e o resumo na loja também são traduzidos nesses idiomas.
+- **App para computador:** por enquanto traduz só inglês → português do Brasil.
 
 ## 🔒 Privacidade
 

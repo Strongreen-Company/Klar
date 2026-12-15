@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Klar — озвучивает субтитры",
+    "description": "Nome da extensão"
+  },
+  "extDescription": {
+    "message": "Озвучивает субтитры встреч и видео, переводя на вашем компьютере. Технические термины остаются английскими.",
+    "description": "Resumo da extensão (até 132 caracteres)"
+  },
+  "cmdAlternar": {
+    "message": "Включить или выключить озвучивание субтитров",
+    "description": "Atalho Alt+Shift+K"
+  },
+  "cmdEscolher": {
+    "message": "Выбрать субтитры на странице",
+    "description": "Atalho Alt+Shift+C"
+  },
+  "cmdParar": {
+    "message": "Остановить озвучивание",
+    "description": "Atalho Alt+Shift+X"
+  }
+}

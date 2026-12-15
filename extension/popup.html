@@ -10,69 +10,70 @@
   <header>
     <div class="top">
       <h1>Klar</h1>
-      <label class="switch" title="Liga e desliga a fala (Alt+Shift+K)">
+      <label class="switch" data-i18n-title="ligarDesligar" title="Liga e desliga a fala (Alt+Shift+K)">
         <input type="checkbox" id="ativo" role="switch">
         <span class="trilho" aria-hidden="true"><i></i></span>
-        <span class="rotulo">Falando</span>
+        <span class="rotulo" data-i18n="falando">Falando</span>
       </label>
     </div>
-    <p id="status" role="status" aria-live="polite">Verificando…</p>
+    <p id="status" role="status" aria-live="polite" data-i18n="verificando">Verificando…</p>
   </header>
 
   <main>
-    <section class="card" aria-label="Legenda">
-      <h2>Legenda da página</h2>
+    <section class="card" aria-label="Legenda" data-i18n-aria="legendaH">
+      <h2 data-i18n="legendaH">Legenda da página</h2>
       <div class="linha-botoes">
-        <button id="escolher" class="principal" type="button">Escolher a legenda</button>
-        <button id="limpar" class="leve" type="button">Limpar</button>
+        <button id="escolher" class="principal" type="button" data-i18n="escolher">Escolher a legenda</button>
+        <button id="limpar" class="leve" type="button" data-i18n="limpar">Limpar</button>
       </div>
-      <p class="dica">Clique em “Escolher”, passe o mouse sobre a legenda do site e clique. Se ela tem mais de uma linha, use <kbd>Shift</kbd>+clique em cada uma e aperte <kbd>Enter</kbd>. ↑ escolhe o elemento de fora, Backspace desfaz, Esc cancela.</p>
+      <p class="dica" data-i18n-html="dicaEscolher">Clique em “Escolher”, passe o mouse sobre a legenda do site e clique. Se ela tem mais de uma linha, use <kbd>Shift</kbd>+clique em cada uma e aperte <kbd>Enter</kbd>. ↑ escolhe o elemento de fora, Backspace desfaz, Esc cancela.</p>
     </section>
 
-    <section class="card" aria-label="Idiomas">
-      <h2>Idiomas</h2>
-      <label class="campo">A legenda está em
+    <section class="card" aria-label="Idiomas" data-i18n-aria="idiomasH">
+      <h2 data-i18n="idiomasH">Idiomas</h2>
+      <label class="campo"><span data-i18n="legendaEm">A legenda está em</span>
         <select id="origem"></select>
       </label>
-      <label class="campo">Falar em
+      <label class="campo"><span data-i18n="falarEm">Falar em</span>
         <select id="destino"></select>
       </label>
       <p id="trNote" class="note" hidden></p>
-      <button id="trDownload" class="download" type="button" hidden>Baixar idioma</button>
+      <button id="trDownload" class="download" type="button" hidden data-i18n="baixarIdioma">Baixar idioma</button>
     </section>
 
-    <section class="card" aria-label="Voz">
-      <h2>Voz</h2>
-      <label class="campo">Voz
+    <section class="card" aria-label="Voz" data-i18n-aria="vozH">
+      <h2 data-i18n="vozH">Voz</h2>
+      <label class="campo"><span data-i18n="voz">Voz</span>
         <select id="voz"></select>
       </label>
       <p id="dicaVoz" class="dica"></p>
-      <label class="campo">Velocidade <output id="vTaxa"></output>
+      <label class="campo"><span><span data-i18n="velocidade">Velocidade</span> <output id="vTaxa"></output></span>
         <input type="range" id="taxa" min="0.6" max="2" step="0.05">
       </label>
-      <label class="campo">Volume <output id="vVol"></output>
+      <label class="campo"><span><span data-i18n="volume">Volume</span> <output id="vVol"></output></span>
         <input type="range" id="volume" min="0" max="1" step="0.05">
       </label>
-      <label class="campo">Esperar o texto firmar <output id="vEst"></output>
+      <label class="campo"><span><span data-i18n="esperar">Esperar o texto firmar</span> <output id="vEst"></output></span>
         <input type="range" id="estavel" min="0.4" max="3" step="0.1">
       </label>
-      <button id="testar" class="leve" type="button">Testar a voz</button>
+      <button id="testar" class="leve" type="button" data-i18n="testar">Testar a voz</button>
     </section>
 
-    <section class="card" aria-label="Termos técnicos">
-      <h2>Termos técnicos</h2>
-      <label class="check"><input type="checkbox" id="manter"> Manter em inglês (endpoint, API, upload, token…)</label>
-      <label class="campo">Outros termos que ficam em inglês
-        <input type="text" id="glossario" placeholder="ex.: Acme, OKR, Kubernetes" autocomplete="off">
+    <section class="card" aria-label="Termos técnicos" data-i18n-aria="termosH">
+      <h2 data-i18n="termosH">Termos técnicos</h2>
+      <label class="check"><input type="checkbox" id="manter"> <span data-i18n="manter">Manter em inglês (endpoint, API, upload, token…)</span></label>
+      <label class="campo"><span data-i18n="outrosTermos">Outros termos que ficam em inglês</span>
+        <input type="text" id="glossario" data-i18n-placeholder="exemploTermos" placeholder="ex.: Acme, OKR, Kubernetes" autocomplete="off">
       </label>
     </section>
   </main>
 
   <footer>
-    <p class="keys"><kbd>Alt+Shift+K</kbd> ligar/desligar &nbsp; <kbd>Alt+Shift+C</kbd> escolher &nbsp; <kbd>Alt+Shift+X</kbd> parar</p>
-    <p class="by">by <a href="https://www.strongreen.com" target="_blank" rel="noopener noreferrer">Ströngreen</a></p>
+    <p class="keys" data-i18n-html="atalhos"><kbd>Alt+Shift+K</kbd> ligar/desligar &nbsp; <kbd>Alt+Shift+C</kbd> escolher &nbsp; <kbd>Alt+Shift+X</kbd> parar</p>
+    <p class="by"><span data-i18n="by">by</span> <a href="https://www.strongreen.com" target="_blank" rel="noopener noreferrer">Ströngreen</a></p>
   </footer>
 
+  <script src="i18n.js"></script>
   <script src="tts-compat.js"></script>
   <script src="popup.js"></script>
 </body>

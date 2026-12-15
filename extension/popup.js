@@ -2,25 +2,20 @@
 // (A verificação/baixa dos idiomas segue o mesmo caminho do Laut: Translator API no Chrome, Bergamot no Firefox.)
 const $ = (id) => document.getElementById(id);
 const CHAVE = "klar";
+const { t: T } = klarI18n;      // textos no idioma do navegador (i18n.js)
 const padrao = {
   ativo: true, taxa: 1.1, volume: 1, estavel: 1.0,
-  origem: "", destino: "pt", manterTermos: true, glossario: "", voiceByLang: {},
+  origem: "", destino: klarI18n.idiomaPadrao(), manterTermos: true, glossario: "", voiceByLang: {},
 };
 const IDIOMAS = ["pt", "en", "es", "fr", "de", "it", "ja", "ko", "zh", "ru", "ar", "hi"];
 const IS_FIREFOX = typeof browser !== "undefined" && !!browser.runtime && typeof browser.runtime.getBrowserInfo === "function";
 
-const names = new Intl.DisplayNames(["pt-BR"], { type: "language" });
+const names = new Intl.DisplayNames([klarI18n.lang === "pt" ? "pt-BR" : klarI18n.lang], { type: "language" });
 const langName = (c) => { try { return names.of(c) || c; } catch { return c; } };
 const send = (msg) => chrome.runtime.sendMessage(msg);
 const statusEl = $("status"), trNote = $("trNote"), trDownload = $("trDownload");
-const AMOSTRAS = {
-  pt: "Olá! Eu sou o Klar e vou falar a legenda desta página.",
-  en: "Hello! I am Klar and I will read this page's captions aloud.",
-  es: "¡Hola! Soy Klar y voy a leer en voz alta los subtítulos de esta página.",
-  fr: "Bonjour ! Je suis Klar et je vais lire à voix haute les sous-titres de cette page.",
-  de: "Hallo! Ich bin Klar und lese die Untertitel dieser Seite laut vor.",
-  it: "Ciao! Sono Klar e leggerò ad alta voce i sottotitoli di questa pagina.",
-};
+// Frase de teste na língua da voz escolhida (as outras línguas caem no inglês)
+const amostra = (c) => ((klarI18n.textos[c] || klarI18n.textos.en).amostra);
 
 let cfg = { ...padrao };
 let abaId = null;
@@ -41,16 +36,16 @@ async function carregarVozes() {
   if (!lista.length) lista = voices;
   const sel = $("voz");
   sel.innerHTML = "";
-  sel.add(new Option(`Voz automática (${langName(want)}${langTag(want) !== want ? ", " + langTag(want).split("-")[1] : ""})`, ""));
+  sel.add(new Option(T("vozAuto", { idioma: `${langName(want)}${langTag(want) !== want ? ", " + langTag(want).split("-")[1] : ""}` }), ""));
   for (const v of lista) {
-    sel.add(new Option(`${v.voiceName}${v.lang ? " — " + v.lang : ""}${v.remote ? " — online" : ""}`, v.voiceName));
+    sel.add(new Option(`${v.voiceName}${v.lang ? " — " + v.lang : ""}${v.remote ? " — " + T("online") : ""}`, v.voiceName));
   }
   const salva = (cfg.voiceByLang || {})[want];
   sel.value = lista.some((v) => v.voiceName === salva) ? salva : "";
   const escolhida = voices.find((v) => v.voiceName === sel.value);
   $("dicaVoz").textContent = escolhida && escolhida.remote
-    ? "Voz online: o texto falado é enviado ao serviço do navegador. Para não sair do computador, escolha uma voz local."
-    : "Vozes locais não enviam o texto para fora do computador.";
+    ? T("dicaVozOnline")
+    : T("dicaVozLocal");
 }
 
 // ---------- Tradução (igual ao Laut: Translator API no Chrome, Bergamot no Firefox) ----------
@@ -60,99 +55,109 @@ async function verificarTraducao() {
   const { origem, destino } = cfg;
   if (!origem || origem === destino) return;
   const temApi = "Translator" in self;
-  if (!temApi && !IS_FIREFOX) { setNote("A tradução precisa do Chrome 138 ou mais novo, no computador."); return; }
+  if (!temApi && !IS_FIREFOX) { setNote(T("precisaChrome")); return; }
   if (!temApi) return verificarLocal(origem, destino);
   try {
     const a = await Translator.availability({ sourceLanguage: origem, targetLanguage: destino });
-    if (a === "available") setNote("Tradução feita no seu computador: o texto não sai dele.");
-    else if (a === "unavailable") setNote("Este par de idiomas não está disponível no seu computador.");
+    if (a === "available") setNote(T("traducaoLocal"));
+    else if (a === "unavailable") setNote(T("parIndisponivel"));
     else {
-      setNote(`Falta baixar o idioma (${langName(origem)} → ${langName(destino)}). É só uma vez.`);
+      setNote(T("faltaBaixar", { de: langName(origem), para: langName(destino) }));
       trDownload.disabled = false;
       trDownload.hidden = false;
     }
-  } catch { setNote("Não consegui verificar a tradução agora."); }
+  } catch { setNote(T("naoVerificou")); }
 }
 
 async function verificarLocal(origem, destino) {
-  setNote("Verificando idiomas…");
+  setNote(T("verificandoIdiomas"));
+  const andamento = await send({ type: "bergamot-progress" }).catch(() => null);
+  if (andamento && andamento.progress) {          // painel reaberto no meio de um download
+    trDownload.hidden = true;
+    setNote(T("baixandoSegundoPlano"));
+    acompanharLocal();
+    return;
+  }
   const st = await send({ type: "bergamot-status", from: origem, to: destino }).catch(() => null);
-  if (!st || st.state === "error") setNote("Não consegui consultar os idiomas agora. A primeira vez precisa de internet.");
-  else if (st.state === "available") setNote("Tradução feita no seu computador: o texto não sai dele.");
-  else if (st.state === "unavailable") setNote(`${langName(origem)} → ${langName(destino)} ainda não está disponível no Firefox.`);
+  if (!st || st.state === "error") setNote(T("naoConsultou"));
+  else if (st.state === "available") setNote(T("traducaoLocal"));
+  else if (st.state === "unavailable") setNote(T("indisponivelFirefox", { de: langName(origem), para: langName(destino) }));
   else {
     const mb = Math.max(1, Math.round((st.bytes || 0) / 1048576));
-    setNote(`Falta baixar o idioma (${langName(origem)} → ${langName(destino)}), cerca de ${mb} MB. É só uma vez.`);
+    setNote(T("faltaBaixarMb", { de: langName(origem), para: langName(destino), mb }));
     trDownload.disabled = false;
     trDownload.hidden = false;
   }
 }
 
-async function baixarLocal(origem, destino) {
+// Firefox: o download roda no background.js e continua com o painel fechado; aqui só se acompanha o progresso.
+function acompanharLocal() {
   const timer = setInterval(async () => {
     const r = await send({ type: "bergamot-progress" }).catch(() => null);
     const p = r && r.progress;
-    if (p && p.total) setNote(`Baixando o idioma… ${Math.min(99, Math.round((p.loaded / p.total) * 100))}%`);
+    if (p && p.total) setNote(T("baixandoPct", { pct: Math.min(99, Math.round((p.loaded / p.total) * 100)) }));
+    else if (!p) { clearInterval(timer); verificarTraducao(); }       // terminou (ou o painel foi reaberto depois do fim)
   }, 500);
+  return () => clearInterval(timer);
+}
+
+async function baixarLocal(origem, destino) {
+  const parar = acompanharLocal();
   try {
     const r = await send({ type: "bergamot-download", from: origem, to: destino });
     if (!r || !r.ok) throw new Error(r && r.error);
     trDownload.hidden = true;
     await verificarTraducao();
   } catch {
-    setNote("Não consegui baixar o idioma. Confira a conexão e tente de novo.");
+    setNote(T("naoBaixouConexao"));
     trDownload.disabled = false;
-  } finally { clearInterval(timer); }
+  } finally { parar(); }
 }
 
 trDownload.addEventListener("click", async () => {
   const { origem, destino } = cfg;
   trDownload.disabled = true;
-  setNote("Baixando o idioma… mantenha o painel aberto.");
-  if (!("Translator" in self) && IS_FIREFOX) return baixarLocal(origem, destino);
+  if (!("Translator" in self) && IS_FIREFOX) { setNote(T("baixandoSegundoPlano")); return baixarLocal(origem, destino); }
+  // Chrome: o download precisa de um clique numa página que fique aberta; o painel fecha ao perder o foco.
+  // Então abre uma janela própria (baixar.html) onde o clique e o download acontecem.
   try {
-    const t = await Translator.create({
-      sourceLanguage: origem, targetLanguage: destino,
-      monitor(m) { m.addEventListener("downloadprogress", (e) => setNote(`Baixando o idioma… ${Math.round(e.loaded * 100)}%`)); },
-    });
-    if (t && typeof t.destroy === "function") t.destroy();
-    trDownload.hidden = true;
-    await verificarTraducao();
+    const url = chrome.runtime.getURL(`baixar.html?de=${encodeURIComponent(origem)}&para=${encodeURIComponent(destino)}`);
+    await chrome.windows.create({ url, type: "popup", width: 460, height: 300 });
+    setNote(T("abriuJanela"));
+    trDownload.disabled = false;
   } catch {
-    setNote("Não consegui baixar o idioma. Tente de novo.");
+    setNote(T("naoBaixou"));
     trDownload.disabled = false;
   }
 });
 
 // ---------- Status da página ----------
 const TEXTO_TRADUCAO = {
-  "needs-download": "falta baixar o idioma de tradução",
-  unavailable: "par de idiomas indisponível",
-  "no-api": "tradutor do Chrome indisponível aqui",
-  failed: "a tradução falhou",
-  preparando: "preparando a tradução",
+  "needs-download": "stBaixar", unavailable: "stIndisponivel", "no-api": "stSemApi", failed: "stFalhou", preparando: "stPreparando",
 };
 async function atualizarStatus() {
   try {
     if (abaId == null) throw new Error("sem aba");
     const r = await chrome.tabs.sendMessage(abaId, { klar: true, tipo: "status" });
     if (!r) throw new Error("sem legenda");
-    let txt = `Lendo ${r.elementos} elemento(s) em ${r.host}.`;
-    if (r.traducao && r.traducao !== "nenhuma" && r.traducao !== "ok") txt += ` ⚠ ${TEXTO_TRADUCAO[r.traducao] || r.traducao}.`;
-    else if (r.lido) txt += ` Lido: “${r.lido.slice(-70)}”`;
-    else txt += " (nenhum texto no momento)";
+    let txt = T("lendo", { n: r.elementos, host: r.host });
+    if (r.traducao && r.traducao !== "nenhuma" && r.traducao !== "ok") txt += ` ⚠ ${TEXTO_TRADUCAO[r.traducao] ? T(TEXTO_TRADUCAO[r.traducao]) : r.traducao}.`;
+    else if (r.lido) txt += " " + T("lido", { texto: r.lido.slice(-70) });
+    else txt += " " + T("nenhumTexto");
     statusEl.textContent = txt;
   } catch {
-    statusEl.textContent = "Nenhuma legenda escolhida nesta página (ou o site não é um dos permitidos).";
+    statusEl.textContent = T("semLegenda");
   }
 }
 
 // ---------- Início ----------
 function mostrarValores() {
-  $("vTaxa").textContent = Number(cfg.taxa).toFixed(2).replace(".", ",") + "×";
+  $("vTaxa").textContent = klarI18n.decimal(cfg.taxa, 2) + "×";
   $("vVol").textContent = Math.round(cfg.volume * 100) + "%";
-  $("vEst").textContent = Number(cfg.estavel).toFixed(1).replace(".", ",") + " s";
+  $("vEst").textContent = klarI18n.decimal(cfg.estavel, 1) + " s";
 }
+
+klarI18n.aplicar(document);
 
 (async () => {
   const [aba] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -164,7 +169,7 @@ function mostrarValores() {
   $("taxa").value = cfg.taxa; $("volume").value = cfg.volume; $("estavel").value = cfg.estavel;
   $("manter").checked = cfg.manterTermos; $("glossario").value = cfg.glossario;
   const origem = $("origem"), destino = $("destino");
-  origem.add(new Option("Mesmo idioma da voz (não traduzir)", ""));
+  origem.add(new Option(T("mesmoIdioma"), ""));
   for (const c of IDIOMAS) origem.add(new Option(langName(c), c));
   for (const c of IDIOMAS) destino.add(new Option(langName(c), c));
   origem.value = cfg.origem; destino.value = cfg.destino;
@@ -191,7 +196,7 @@ function mostrarValores() {
       if (!resp) throw new Error("sem resposta");
       window.close();
     } catch {
-      statusEl.textContent = "Este site não é um dos permitidos pelo Klar (veja o LEIAME).";
+      statusEl.textContent = T("siteNaoPermitido");
     }
   });
   $("limpar").addEventListener("click", async () => {
@@ -203,7 +208,7 @@ function mostrarValores() {
     const opts = { rate: Number(cfg.taxa), volume: Number(cfg.volume) };
     const voz = (cfg.voiceByLang || {})[cfg.destino];
     if (voz) opts.voiceName = voz; else opts.lang = langTag(cfg.destino);
-    lautTTS.speak(AMOSTRAS[cfg.destino] || AMOSTRAS.en, opts);
+    lautTTS.speak(amostra(cfg.destino), opts);
   });
 
   await Promise.all([carregarVozes(), verificarTraducao()]);

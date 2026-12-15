@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Klar — speaks the captions",
+    "description": "Nome da extensão"
+  },
+  "extDescription": {
+    "message": "Speaks meeting and video captions aloud, translating on your computer. Technical terms stay in English.",
+    "description": "Resumo da extensão (até 132 caracteres)"
+  },
+  "cmdAlternar": {
+    "message": "Turn caption speech on or off",
+    "description": "Atalho Alt+Shift+K"
+  },
+  "cmdEscolher": {
+    "message": "Pick the captions on the page",
+    "description": "Atalho Alt+Shift+C"
+  },
+  "cmdParar": {
+    "message": "Stop speaking now",
+    "description": "Atalho Alt+Shift+X"
+  }
+}

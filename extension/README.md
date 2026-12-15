@@ -21,8 +21,12 @@ vezes reescreve a frase) e fala o que sobrar quando a legenda para de crescer.
 
 ## Idiomas e tradução
 
-No painel: **A legenda está em** (ex.: inglês) e **Falar em** (padrão: português). Se forem diferentes, cada frase é
+No painel: **A legenda está em** (ex.: inglês) e **Falar em** (padrão: o idioma do navegador, se estiver entre os 12 abaixo; senão, inglês). Se forem diferentes, cada frase é
 traduzida **no seu computador** antes de ser falada.
+
+Idiomas disponíveis (legenda e fala): português, inglês, espanhol, francês, alemão, italiano, japonês, coreano, chinês,
+russo, árabe e hindi. O **painel**, os avisos na página e o nome da extensão seguem o idioma do navegador (português,
+inglês, espanhol, francês, alemão, italiano, russo e chinês simplificado; os demais veem inglês). Os textos ficam em `i18n.js` e `_locales/`.
 
 | | Chrome | Firefox |
 |---|---|---|

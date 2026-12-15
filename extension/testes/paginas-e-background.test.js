@@ -82,7 +82,7 @@ function ambiente({ storage = {}, hostname = "meet.google.com", firefox = false,
   if (Translator) sb.Translator = Translator;
   sb.window = sb; sb.top = sb; sb.self = sb;
   const ctx = vm.createContext(sb);
-  for (const f of ["rastreador.js", "termos.js", "content.js"]) vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), ctx, { filename: f });
+  for (const f of ["i18n.js", "rastreador.js", "termos.js", "content.js"]) vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), ctx, { filename: f });
   const falados = () => enviadas.filter((m) => m.type === "klar-falar").map((m) => m.text);
   return { doc, html, body, api, ouvintes, armazenamento, enviadas, falados, ctx, sb,
     avancarData: (ms) => { dataMs += ms; },
@@ -299,7 +299,7 @@ function fakeTranslator({ disp = "available", atraso = () => 0, estraga = false 
     sb.self = sb; sb.globalThis = sb;
     const ctx = vm.createContext(sb);
     if (!firefox) sb.importScripts = (...fs_) => fs_.forEach((f) => vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), ctx, { filename: f }));
-    else for (const f of ["tts-compat.js", "fala.js"]) vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), ctx, { filename: f });
+    else for (const f of ["i18n.js", "tts-compat.js", "fala.js"]) vm.runInContext(fs.readFileSync(path.join(DIR, f), "utf8"), ctx, { filename: f });
     if (bergamot) vm.runInContext("self.lautBergamot = { status: async (f, t) => ({ state: 'available', f, t }), download: async () => {}, progress: () => ({ loaded: 5, total: 10 }), translate: async (f, t, x) => 'PT:' + x };", ctx);
     vm.runInContext(fs.readFileSync(path.join(DIR, "background.js"), "utf8"), ctx, { filename: "background.js" });
     const enviar = (m) => new Promise((res) => msgFns[0](m, {}, res));

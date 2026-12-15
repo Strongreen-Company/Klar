@@ -3,12 +3,12 @@
 // Firefox: nenhum dos dois exige clique na página), trata os atalhos e, no Firefox, traduz com o Bergamot.
 
 // No Chrome (service worker) os módulos são carregados aqui; no Firefox eles vêm antes, pelo manifest.
-if (typeof importScripts === "function") importScripts("tts-compat.js", "fala.js");
+if (typeof importScripts === "function") importScripts("i18n.js", "tts-compat.js", "fala.js");
 
 const CHAVE = "klar";
 const PADRAO = {
   ativo: true, taxa: 1.1, volume: 1, estavel: 1.0,
-  origem: "", destino: "pt",              // origem "" = a legenda já está no idioma que será falado
+  origem: "", destino: klarI18n.idiomaPadrao(), // origem "" = a legenda já está no idioma que será falado
   manterTermos: true, glossario: "", voiceByLang: {},
 };
 
@@ -130,7 +130,7 @@ chrome.commands.onCommand.addListener(async (command) => {
       const r = await chrome.tabs.sendMessage(tab.id, { klar: true, tipo: "escolher" });
       if (!r) throw new Error("sem resposta");
     } catch {
-      reportError(tab.id, "esta página não é uma das permitidas pelo Klar.");
+      reportError(tab.id, klarI18n.t("paginaNaoPermitida"));
     }
   }
 });

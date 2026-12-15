@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Klar — liest Untertitel vor",
+    "description": "Nome da extensão"
+  },
+  "extDescription": {
+    "message": "Liest Untertitel von Meetings und Videos vor und übersetzt auf deinem Computer. Fachbegriffe bleiben auf Englisch.",
+    "description": "Resumo da extensão (até 132 caracteres)"
+  },
+  "cmdAlternar": {
+    "message": "Sprachausgabe der Untertitel ein- oder ausschalten",
+    "description": "Atalho Alt+Shift+K"
+  },
+  "cmdEscolher": {
+    "message": "Untertitel auf der Seite auswählen",
+    "description": "Atalho Alt+Shift+C"
+  },
+  "cmdParar": {
+    "message": "Sprachausgabe jetzt stoppen",
+    "description": "Atalho Alt+Shift+X"
+  }
+}

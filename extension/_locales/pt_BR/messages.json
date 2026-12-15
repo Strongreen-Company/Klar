@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Klar — fala a legenda",
+    "description": "Nome da extensão"
+  },
+  "extDescription": {
+    "message": "Fala em voz alta a legenda de reuniões e vídeos no navegador, traduzindo no seu computador. Termos técnicos ficam em inglês.",
+    "description": "Resumo da extensão (até 132 caracteres)"
+  },
+  "cmdAlternar": {
+    "message": "Ligar ou desligar a fala da legenda",
+    "description": "Atalho Alt+Shift+K"
+  },
+  "cmdEscolher": {
+    "message": "Escolher a legenda na página",
+    "description": "Atalho Alt+Shift+C"
+  },
+  "cmdParar": {
+    "message": "Parar a fala agora",
+    "description": "Atalho Alt+Shift+X"
+  }
+}

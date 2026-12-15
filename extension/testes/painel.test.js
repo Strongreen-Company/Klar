@@ -7,14 +7,14 @@ function el() { const e = { value: "", checked: false, hidden: false, disabled: 
   disparar(t, extra = {}) { return Promise.all((e.ouvintes[t] || []).map((f) => f({ target: e, ...extra }))); } }; return e; }
 function ambiente({ translator = undefined, firefox = false, armazenado = {}, vozes = [{ voiceName: "Voz A", lang: "pt-BR", remote: false }, { voiceName: "Voz Online", lang: "pt-BR", remote: true }, { voiceName: "Voice C", lang: "en-US" }], tabsResp = null, bg = () => ({}) } = {}) {
   const els = {}; const doc = { getElementById: (id) => (els[id] ||= el()) };
-  const guardado = { ...armazenado }, falas = [], enviadas = [], msgsAba = []; let fechou = false;
+  const guardado = { ...armazenado }, falas = [], enviadas = [], msgsAba = [], janelas = []; let fechou = false;
   const chromeF = { storage: { local: { get: async (k) => { const r = {}; for (const c of [].concat(k)) if (c in guardado) r[c] = guardado[c]; return r; }, set: async (o) => Object.assign(guardado, o) } },
     tabs: { query: async () => [{ id: 3 }], sendMessage: async (id, m) => { msgsAba.push(m); if (tabsResp) return tabsResp(m); return { host: "meet.google.com", elementos: 1, lido: "texto lido na legenda", traducao: "nenhuma" }; } },
-    runtime: { sendMessage: async (m) => { enviadas.push(m); return bg(m); } }, tts: { speak: (txt, o) => falas.push({ txt, o }), stop() {}, getVoices: () => vozes } };
+    runtime: { sendMessage: async (m) => { enviadas.push(m); return bg(m); }, getURL: (u) => "chrome-extension://klar/" + u }, windows: { create: async (o) => { janelas.push(o); return {}; } }, tts: { speak: (txt, o) => falas.push({ txt, o }), stop() {}, getVoices: () => vozes } };
   const sb = { document: doc, chrome: chromeF, console, Intl, Option: class { constructor(text, value) { this.text = text; this.value = value; } }, setInterval: () => 1, clearInterval: () => {}, setTimeout: (f) => 1, window: { close: () => { fechou = true; } } };
   sb.self = sb; sb.window.self = sb; if (translator) sb.Translator = translator; if (firefox) sb.browser = { runtime: { getBrowserInfo: () => {} } };
-  const ctx = vm.createContext(sb); vm.runInContext(fs.readFileSync(DIR + "/tts-compat.js", "utf8"), ctx); vm.runInContext(fs.readFileSync(DIR + "/popup.js", "utf8"), ctx, { filename: "popup.js" });
-  return { els, guardado, falas, enviadas, msgsAba, fechou: () => fechou };
+  const ctx = vm.createContext(sb); vm.runInContext(fs.readFileSync(DIR + "/i18n.js", "utf8"), ctx); vm.runInContext(fs.readFileSync(DIR + "/tts-compat.js", "utf8"), ctx); vm.runInContext(fs.readFileSync(DIR + "/popup.js", "utf8"), ctx, { filename: "popup.js" });
+  return { els, janelas, guardado, falas, enviadas, msgsAba, fechou: () => fechou };
 }
 (async () => {
   console.log("popup.js — teste de fumaça com DOM simulado");
@@ -43,7 +43,7 @@ function ambiente({ translator = undefined, firefox = false, armazenado = {}, vo
     const P = ambiente({ translator: T, armazenado: { klar: { origem: "en", destino: "pt" } } }); await esperar(30);
     t("Chrome com idioma por baixar: mostra a nota e o botão 'Baixar idioma'", P.els.trDownload.hidden === false && P.els.trNote.textContent.includes("Falta baixar"), P.els.trNote.textContent);
     await P.els.trDownload.disparar("click");
-    t("clicar em baixar cria o tradutor (o que baixa o modelo no Chrome)", baixados.length === 1 && baixados[0].sourceLanguage === "en" && baixados[0].targetLanguage === "pt");
+    t("clicar em baixar abre a janela de download (o clique e o download acontecem lá, não no painel)", P.janelas.length === 1 && P.janelas[0].type === "popup" && P.janelas[0].url === "chrome-extension://klar/baixar.html?de=en&para=pt" && baixados.length === 0, JSON.stringify(P.janelas));
   }
   {
     const T = { availability: async () => "available", create: async () => ({ destroy() {} }) };
@@ -53,11 +53,17 @@ function ambiente({ translator = undefined, firefox = false, armazenado = {}, vo
   }
   {
     const pedidos = [];
-    const P = ambiente({ firefox: true, armazenado: { klar: { origem: "en", destino: "pt" } }, bg: (m) => { pedidos.push(m.type); return m.type === "bergamot-status" ? { state: "needs-download", bytes: 31457280 } : { ok: true, progress: { loaded: 5, total: 10 } }; } });
+    const P = ambiente({ firefox: true, armazenado: { klar: { origem: "en", destino: "pt" } }, bg: (m) => { pedidos.push(m.type); return m.type === "bergamot-status" ? { state: "needs-download", bytes: 31457280 } : { ok: true, progress: null }; } });
     await esperar(30);
     t("Firefox: consulta o Bergamot e mostra o tamanho a baixar", pedidos.includes("bergamot-status") && P.els.trNote.textContent.includes("30 MB") && P.els.trDownload.hidden === false, P.els.trNote.textContent);
     await P.els.trDownload.disparar("click"); await esperar(10);
     t("Firefox: 'Baixar idioma' chama o download do Bergamot", pedidos.includes("bergamot-download"));
+  }
+  {
+    // painel reaberto com o download ainda correndo no background: mostra "continua sozinho" e não oferece baixar de novo
+    const P = ambiente({ firefox: true, armazenado: { klar: { origem: "en", destino: "pt" } }, bg: (m) => m.type === "bergamot-progress" ? { ok: true, progress: { loaded: 5, total: 10 } } : { state: "needs-download", bytes: 31457280 } });
+    await esperar(30);
+    t("Firefox: painel reaberto no meio do download mostra que segue em segundo plano", P.els.trNote.textContent.includes("fechar o painel") && P.els.trDownload.hidden === true, P.els.trNote.textContent);
   }
   {
     const P = ambiente({ armazenado: { klar: { origem: "en", destino: "pt" } } }); await esperar(30);

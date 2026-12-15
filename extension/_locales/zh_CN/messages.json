@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Klar — 朗读字幕",
+    "description": "Nome da extensão"
+  },
+  "extDescription": {
+    "message": "朗读会议和视频的字幕，并在您的电脑上完成翻译。技术术语保留英文。",
+    "description": "Resumo da extensão (até 132 caracteres)"
+  },
+  "cmdAlternar": {
+    "message": "开启或关闭字幕朗读",
+    "description": "Atalho Alt+Shift+K"
+  },
+  "cmdEscolher": {
+    "message": "在页面上选择字幕",
+    "description": "Atalho Alt+Shift+C"
+  },
+  "cmdParar": {
+    "message": "立即停止朗读",
+    "description": "Atalho Alt+Shift+X"
+  }
+}

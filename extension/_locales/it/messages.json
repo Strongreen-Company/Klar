@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "Klar — legge i sottotitoli ad alta voce",
+    "description": "Nome da extensão"
+  },
+  "extDescription": {
+    "message": "Legge ad alta voce i sottotitoli di riunioni e video, traducendo sul tuo computer. I termini tecnici restano in inglese.",
+    "description": "Resumo da extensão (até 132 caracteres)"
+  },
+  "cmdAlternar": {
+    "message": "Attiva o disattiva la lettura dei sottotitoli",
+    "description": "Atalho Alt+Shift+K"
+  },
+  "cmdEscolher": {
+    "message": "Scegli i sottotitoli nella pagina",
+    "description": "Atalho Alt+Shift+C"
+  },
+  "cmdParar": {
+    "message": "Ferma la voce adesso",
+    "description": "Atalho Alt+Shift+X"
+  }
+}

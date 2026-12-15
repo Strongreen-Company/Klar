@@ -5,8 +5,8 @@
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const COMMON = [
-  "background.js", "content.js", "rastreador.js", "termos.js", "fala.js",
-  "popup.html", "popup.css", "popup.js", "tts-compat.js", "icons", "LICENSE",
+  "background.js", "content.js", "rastreador.js", "termos.js", "fala.js", "i18n.js", "_locales",
+  "popup.html", "popup.css", "popup.js", "baixar.html", "baixar.js", "tts-compat.js", "icons", "LICENSE",
 ];
 const FIREFOX_ONLY = ["bergamot-engine.js", "bergamot"];
 const base = JSON.parse(readFileSync("manifest.json", "utf8"));
@@ -35,7 +35,7 @@ ff.host_permissions = [
   "https://firefox-settings-attachments.cdn.mozilla.net/*",   // arquivos dos modelos
 ];
 ff.content_security_policy = { extension_pages: "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" };
-ff.background = { scripts: ["tts-compat.js", "bergamot-engine.js", "fala.js", "background.js"] }; // Firefox: página de eventos
+ff.background = { scripts: ["i18n.js", "tts-compat.js", "bergamot-engine.js", "fala.js", "background.js"] }; // Firefox: página de eventos
 ff.browser_specific_settings = {
   gecko: {
     id: "klar-legenda@strongreen.com",
