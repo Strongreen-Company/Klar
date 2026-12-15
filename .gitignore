@@ -16,3 +16,4 @@ models/
 # sistema
 .DS_Store
 Thumbs.db
+release/

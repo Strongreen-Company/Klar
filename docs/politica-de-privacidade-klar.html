@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade do Klar</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1d1708;
+    --muted: #5f594b;
+    --line: #dedbd3;
+    --accent: #fbad18;
+    --link: #1d1708;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --text: #f3efe6; --muted: #b3ad9f; --line: #38342d; --link: #fbad18; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --bg: #000000; --text: #ffffff; --muted: #e0e0e0; --line: #ffffff; --link: #ffe600; }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0 auto;
+    max-width: 44rem;
+    padding: 2.5rem 1.25rem 4rem;
+    color: var(--text);
+    font: 1.0625rem/1.65 "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  header { border-bottom: 4px solid var(--accent); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+  h1 { margin: 0 0 .35rem; font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; }
+  h2 { margin: 2.2rem 0 .6rem; font-size: 1.25rem; line-height: 1.3; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin-bottom: .45rem; }
+  .meta { color: var(--muted); font-size: .95rem; margin: 0; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  code { font: .95em ui-monospace, SFMono-Regular, Menlo, monospace; background: color-mix(in srgb, var(--text) 8%, transparent); padding: .1em .3em; border-radius: .25em; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: .98rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; }
+  mark { background: var(--accent); color: #1d1708; padding: .05em .3em; border-radius: .25em; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Política de privacidade do Klar</h1>
+  <p class="meta">Klar by <a href="https://www.strongreen.com">Ströngreen</a> · Atualizada em 15 de dezembro de 2026</p>
+</header>
+
+<main>
+  <p>O Klar é uma extensão para Chrome e Firefox que fala em voz alta a legenda de reuniões e vídeos que aparece nas páginas que você abre. Esta política explica, de forma direta, o que ela faz com as suas informações. Em resumo: <strong>o Klar não coleta dados pessoais, não tem conta, não mostra anúncios e não envia o conteúdo das páginas para servidores do desenvolvedor.</strong></p>
+
+  <h2>O que o Klar processa</h2>
+  <p>Você escolhe, com o mouse, qual elemento da página é a legenda. A partir daí o Klar lê, repetidamente, <strong>somente o texto desse elemento</strong>, nos sites da lista abaixo. Esse texto é usado apenas para:</p>
+  <ul>
+    <li>descobrir o que é novo e ainda não foi falado;</li>
+    <li>traduzir, se você escolher um idioma de tradução (veja abaixo);</li>
+    <li>manter em inglês os termos técnicos, conforme a sua configuração;</li>
+    <li>falar em voz alta.</li>
+  </ul>
+  <p>Tudo isso acontece no seu navegador. O texto não é gravado em disco pelo Klar, não é enviado ao desenvolvedor e não é compartilhado com terceiros pelo Klar. O Klar não lê outras partes da página.</p>
+
+  <h2>O que fica guardado</h2>
+  <p>O Klar guarda, apenas no seu navegador (no armazenamento da extensão, <code>storage</code>):</p>
+  <ul>
+    <li>as suas preferências: se a fala está ligada, velocidade, volume, tempo de espera, idiomas, voz escolhida para cada idioma, a opção de manter termos técnicos em inglês e a lista de termos que você digitou;</li>
+    <li>para cada site, o endereço do elemento que você escolheu como legenda (o nome do site e um seletor, como <code>div.caption-line</code>). Isso não contém o texto da legenda.</li>
+  </ul>
+
+  <h2>Vozes e tradução</h2>
+  <ul>
+    <li><strong>Vozes.</strong> O Klar usa as vozes de síntese de fala do navegador e do sistema. No Chrome, se você escolher uma voz online oferecida pelo navegador (como as vozes “Google”), o próprio Chrome pode enviar as frases que estão sendo faladas ao serviço dessa voz, que segue a política do respectivo provedor. O painel do Klar marca essas vozes como “online”. Vozes instaladas no sistema funcionam sem envio de texto. O Klar não controla essa escolha do navegador.</li>
+    <li><strong>Tradução no Chrome.</strong> A tradução usa o tradutor integrado do Chrome, que roda no seu computador. O Chrome pode baixar pacotes de idiomas na primeira vez que você usar um par de idiomas. O Klar não envia o texto a nenhum serviço de tradução próprio ou de terceiros.</li>
+    <li><strong>Tradução no Firefox.</strong> A tradução é feita no seu computador, por um motor de tradução de código aberto (Bergamot) que vem dentro do Klar, com os mesmos modelos de idioma usados pelo Firefox. Na primeira vez que você usar um par de idiomas, o Klar baixa a lista de idiomas e os arquivos do modelo dos servidores da Mozilla (<code>firefox.settings.services.mozilla.com</code> e <code>firefox-settings-attachments.cdn.mozilla.net</code>), confere a integridade dos arquivos e os guarda no seu computador para usar depois, inclusive sem internet. Esses downloads não contêm o texto das páginas; a Mozilla recebe apenas o pedido de download, como em qualquer acesso a um site, sob a política de privacidade dela. O texto que você traduz nunca sai do seu computador.</li>
+  </ul>
+
+  <h2>Por que cada permissão é necessária</h2>
+  <table>
+    <thead><tr><th>Permissão</th><th>Para que serve</th></tr></thead>
+    <tbody>
+      <tr><td><code>tts</code></td><td>Falar o texto em voz alta (Chrome). No Firefox, a fala usa a síntese de voz do próprio navegador e não precisa dessa permissão.</td></tr>
+      <tr><td><code>storage</code></td><td>Guardar as preferências e as legendas escolhidas, listadas acima.</td></tr>
+      <tr><td>Acesso a <code>zoom.us</code>, <code>zoom.com</code>, <code>meet.google.com</code>, <code>teams.microsoft.com</code>, <code>teams.live.com</code>, <code>teams.cloud.microsoft</code> e <code>youtube.com</code></td><td>Ler o texto do elemento que você escolheu como legenda nessas páginas e mostrar a moldura de escolha. O Klar não lê outras partes das páginas e não acessa outros sites.</td></tr>
+      <tr><td>Acesso a <code>firefox.settings.services.mozilla.com</code> e <code>firefox-settings-attachments.cdn.mozilla.net</code> (somente Firefox)</td><td>Baixar a lista de idiomas e os arquivos dos modelos da tradução local. Nenhum outro site é acessado de forma permanente.</td></tr>
+    </tbody>
+  </table>
+  <p>O Klar não carrega código de servidores externos. O único conteúdo baixado depois da instalação são os arquivos de dados dos modelos de tradução do Firefox, descritos acima, e não código.</p>
+
+  <h2>O que o Klar não faz</h2>
+  <ul>
+    <li>Não vende nem transfere dados de usuários a terceiros.</li>
+    <li>Não usa dados para publicidade, perfis ou análises de comportamento.</li>
+    <li>Não usa dados para fins que não sejam o funcionamento descrito acima.</li>
+    <li>Não usa dados para avaliar crédito ou elegibilidade a empréstimos.</li>
+  </ul>
+  <p>No Chrome, o uso das informações recebidas segue a Política de Dados de Usuário do Chrome Web Store, incluindo os requisitos de uso limitado. No Firefox, segue as Políticas de Complementos (Add-on Policies) da Mozilla.</p>
+
+  <h2>Alterações desta política</h2>
+  <p>Se o Klar passar a tratar dados de outra forma, esta página será atualizada antes e a data no topo mudará.</p>
+
+  <h2>Contato</h2>
+  <p>Dúvidas sobre privacidade: <a href="mailto:contato@strongreen.com">contato@strongreen.com</a> · <a href="https://www.strongreen.com">www.strongreen.com</a></p>
+</main>
+
+<footer>Klar by Ströngreen</footer>
+
+</body>
+</html>

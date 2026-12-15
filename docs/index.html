@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klar: a legenda vira voz, em português</title>
+<meta name="description" content="Extensão gratuita para Chrome e Firefox que fala em voz alta a legenda de reuniões e vídeos (Meet, Teams, YouTube, Zoom), traduzindo no seu computador.">
+<meta property="og:title" content="Klar: a legenda vira voz, em português">
+<meta property="og:description" content="Fala a legenda de reuniões e vídeos, traduzindo no seu computador. Termos técnicos ficam em inglês.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbad18">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" sizes="48x48">
+<style>
+  :root {
+    --amber: #fbad18;
+    --amber-hover: #ffbc3d;
+    --ink: #23190a;
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --text: #23190a;
+    --muted: #5f594b;
+    --line: #dedbd3;
+    --link: #2b57a8;
+    --focus: #2b57a8;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --surface: #221f1b; --text: #f3efe6; --muted: #b3ad9f; --line: #38342d; --link: #9bbcff; --focus: #fbad18; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --bg: #000; --surface: #000; --text: #fff; --muted: #e6e6e6; --line: #fff; --link: #ffe600; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; color: var(--text); font: 1.0625rem/1.65 "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--amber); padding: .6rem 1rem; z-index: 10; }
+  .skip:focus { left: 0; }
+
+  /* topo + hero */
+  .hero { background: var(--amber); color: var(--ink); }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.4rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+  .brand img { width: 36px; height: 36px; }
+  nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: .98rem; }
+  nav ul a { color: var(--ink); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; padding: 2.5rem 0 4rem; }
+  h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+  .lead { font-size: 1.2rem; margin: 0 0 1.75rem; max-width: 34rem; font-weight: 500; }
+  .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: .7rem; font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid var(--ink); transition: transform .12s, background .12s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-dark { background: var(--ink); color: var(--amber); }
+  .btn-dark:hover { background: #3a2a10; }
+  .btn-light { background: transparent; color: var(--ink); }
+  .btn-light:hover { background: rgba(35,25,10,.1); }
+  .btn-amber { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+  .btn-amber:hover { background: var(--amber-hover); }
+  .hero small { display: block; margin-top: 1rem; font-weight: 600; font-size: .95rem; }
+  .hero .btn:focus-visible, .hero a:focus-visible { outline-color: var(--ink); }
+
+  /* demonstração da legenda */
+  .demo { background: #fff; color: #23190a; border-radius: 1.1rem; padding: 1.4rem 1.5rem; box-shadow: 0 18px 40px -12px rgba(35,25,10,.45); font-size: 1.15rem; }
+  .demo p { margin: 0; }
+  .demo .en { color: #5f594b; padding-bottom: .9rem; border-bottom: 2px dashed #dedbd3; margin-bottom: .9rem; }
+  .demo .pt { font-weight: 700; font-size: 1.3rem; line-height: 1.45; }
+  .demo mark { background: var(--amber); color: #23190a; padding: .02em .35em; border-radius: .35em; font-weight: 700; }
+  .demo .tag { display: inline-block; margin-top: 1rem; font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #5f594b; }
+
+  /* seções */
+  section { padding: 4rem 0; }
+  h2 { margin: 0 0 .6rem; font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.15; letter-spacing: -.025em; }
+  .sub { color: var(--muted); margin: 0 0 2.2rem; max-width: 40rem; }
+  .rule { border: 0; border-top: 4px solid var(--amber); width: 3.5rem; margin: 0 0 1rem; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: p; list-style: none; padding: 0; margin: 0; }
+  .steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.4rem; counter-increment: p; }
+  .steps li::before { content: counter(p); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--amber); color: var(--ink); font-weight: 800; margin-bottom: .8rem; }
+  .steps h3, .feat h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+  .steps p, .feat p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .feat { padding: 1.4rem; border-left: 4px solid var(--amber); background: var(--surface); border-radius: 0 1rem 1rem 0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin: 0; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: .9rem; border: 1px solid var(--line); box-shadow: 0 10px 28px -14px rgba(35,25,10,.5); }
+  .shots figcaption { margin-top: .5rem; color: var(--muted); font-size: .95rem; }
+
+  .band { background: var(--surface); border-block: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  th, td { text-align: left; vertical-align: top; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; }
+  kbd { font: 600 .9em ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: .35rem; padding: .1em .45em; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .sites { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+  .sites li { background: var(--amber); color: var(--ink); font-weight: 700; padding: .3rem .8rem; border-radius: 999px; font-size: .95rem; }
+
+  details { border-bottom: 1px solid var(--line); padding: .9rem 0; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: .6rem 0 0; color: var(--muted); }
+
+  .final { background: var(--amber); color: var(--ink); text-align: center; }
+  .final h2 { margin-bottom: .6rem; }
+  .final p { margin: 0 auto 1.5rem; max-width: 34rem; font-weight: 500; }
+  .final .cta { justify-content: center; }
+  .final a:focus-visible { outline-color: var(--ink); }
+
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+  footer a { color: var(--text); font-weight: 600; }
+
+  @media (max-width: 52rem) {
+    .hero-grid, .two { grid-template-columns: 1fr; }
+    .steps, .feat-grid, .shots { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    section { padding: 3rem 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="brand" href="#"><img src="logo.svg" alt="" width="36" height="36">Klar</a>
+      <ul>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#computador">App para PC</a></li>
+        <li><a href="#privacidade">Privacidade</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-grid" id="conteudo">
+      <div>
+        <h1>A legenda vira voz, em português.</h1>
+        <p class="lead">O Klar fala no seu fone a legenda de reuniões e vídeos em inglês. A tradução acontece no seu computador, e os termos técnicos ficam em inglês.</p>
+        <div class="cta">
+          <a class="btn btn-dark" href="https://chromewebstore.google.com/detail/khdjjdiblkpnmhknpaphccklhgjdcnjc" rel="noopener">Adicionar ao Chrome</a>
+          <a class="btn btn-light" href="https://github.com/Strongreen-Company/Klar/releases/latest" rel="noopener">Firefox e app para PC</a>
+        </div>
+        <small>Gratuito · sem conta · sem anúncios · Chrome, Edge e Firefox</small>
+      </div>
+
+      <div class="demo" role="img" aria-label="Exemplo: a frase em inglês 'So the endpoint returns a JSON payload' vira 'Então o endpoint devolve um JSON com os dados' e é falada em voz alta.">
+        <p class="en" aria-hidden="true">So the <mark>endpoint</mark> returns a <mark>JSON</mark> payload.</p>
+        <p class="pt" aria-hidden="true">Então o <mark>endpoint</mark> devolve um <mark>JSON</mark> com os dados.</p>
+        <span class="tag" aria-hidden="true">Falado no seu fone</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="como-funciona">
+    <div class="wrap">
+      <hr class="rule">
+      <h2>Três passos e pronto</h2>
+      <p class="sub">Funciona em Google Meet, Microsoft Teams, YouTube e Zoom no navegador. Basta a página já mostrar legenda.</p>
+      <ol class="steps">
+        <li><h3>Abra a legenda</h3><p>Ligue a legenda (CC) na reunião ou no vídeo, como você já faz.</p></li>
+        <li><h3>Escolha com um clique</h3><p>Clique no ícone do Klar, em <b>Escolher a legenda</b>, e depois sobre a legenda na página.</p></li>
+        <li><h3>Ouça em português</h3><p>Daí em diante, cada frase nova é traduzida e falada. O que já estava na tela não é repetido.</p></li>
+      </ol>
+      <ul class="sites" aria-label="Sites compatíveis">
+        <li>Google Meet</li><li>Microsoft Teams</li><li>YouTube</li><li>Zoom (web)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="recursos" class="band">
+    <div class="wrap">
+      <hr class="rule">
+      <h2>Feito para quem acompanha reunião em inglês</h2>
+      <p class="sub">Pequeno, direto e sem surpresas.</p>
+      <div class="feat-grid">
+        <div class="feat"><h3>Tradução no seu computador</h3><p>Translator API do Chrome ou Bergamot no Firefox. Depois de baixar o idioma, funciona até sem internet.</p></div>
+        <div class="feat"><h3>Termos técnicos em inglês</h3><p>endpoint, API, token, deploy e pull request ficam como são. Você acrescenta os seus.</p></div>
+        <div class="feat"><h3>Não repete e não atropela</h3><p>Ignora o nome de quem fala e espera o texto firmar antes de falar, porque o site às vezes reescreve a frase.</p></div>
+        <div class="feat"><h3>Voz do seu jeito</h3><p>Velocidade, volume e voz ajustáveis. Vozes locais não enviam texto para fora.</p></div>
+        <div class="feat"><h3>Atalhos de teclado</h3><p>Ligue, escolha a legenda ou pare a fala sem tirar a mão do teclado.</p></div>
+        <div class="feat"><h3>Qualquer idioma</h3><p>Pensado para inglês para português, mas você escolhe o idioma da legenda e o da fala.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="imagens">
+    <div class="wrap">
+      <hr class="rule">
+      <h2>Veja o Klar em ação</h2>
+      <p class="sub">Capturas da extensão numa reunião de exemplo.</p>
+      <div class="shots">
+        <figure><img src="img/screenshot-1.png" width="1280" height="800" loading="lazy" alt="Klar falando a legenda de uma reunião"><figcaption>Fala a legenda da reunião</figcaption></figure>
+        <figure><img src="img/screenshot-2.png" width="1280" height="800" loading="lazy" alt="Escolhendo a legenda com um clique"><figcaption>Escolha a legenda com um clique</figcaption></figure>
+        <figure><img src="img/screenshot-4.png" width="1280" height="800" loading="lazy" alt="Termos técnicos mantidos em inglês"><figcaption>Termos técnicos em inglês</figcaption></figure>
+        <figure><img src="img/screenshot-5.png" width="1280" height="800" loading="lazy" alt="Atalhos de teclado do Klar"><figcaption>Atalhos de teclado</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <hr class="rule">
+        <h2>Atalhos</h2>
+        <table>
+          <tbody>
+            <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd></td><td>Liga ou desliga a fala</td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd></td><td>Escolher a legenda na página</td></tr>
+            <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd></td><td>Parar a fala agora</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="computador">
+        <hr class="rule">
+        <h2>Prefere um app para o computador?</h2>
+        <p>O <b>Klar para computador</b> escuta o áudio que toca no PC (qualquer programa, não só o navegador), transcreve, traduz e fala. Funciona em Windows, macOS e Linux, com modo offline completo.</p>
+        <p><a class="btn btn-amber" style="color:var(--ink)" href="https://github.com/Strongreen-Company/Klar/releases/latest" rel="noopener">Baixar o app</a></p>
+        <p style="color:var(--muted);font-size:.95rem;margin:0">Os apps ainda não são assinados digitalmente, então o sistema pode avisar na primeira abertura. O passo a passo está no <a href="https://github.com/Strongreen-Company/Klar#baixar" rel="noopener">guia de instalação</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacidade">
+    <div class="wrap">
+      <hr class="rule">
+      <h2>Privacidade sem letra miúda</h2>
+      <p class="sub">A extensão não coleta dados. Lê só o elemento de legenda que você escolhe, nos sites listados acima, e nada é enviado para servidores do Klar. Não há conta, anúncios nem código carregado de fora.</p>
+      <p><a href="politica-de-privacidade-klar.html">Ler a política de privacidade completa</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="duvidas">
+    <div class="wrap" style="max-width:48rem">
+      <hr class="rule">
+      <h2>Dúvidas comuns</h2>
+      <details><summary>O Klar é gratuito?</summary><p>Sim. Sem conta, sem assinatura e sem anúncios.</p></details>
+      <details><summary>Preciso estar online?</summary><p>Só na primeira vez que usar um par de idiomas, para baixar o modelo. Depois a tradução roda no seu computador. No Chrome é preciso a versão 138 ou mais nova para a Translator API.</p></details>
+      <details><summary>Por que não acha a legenda sozinho?</summary><p>Cada site monta a legenda de um jeito. Por isso você aponta uma vez qual é, com um clique, e o Klar passa a acompanhar só ela.</p></details>
+      <details><summary>Funciona com áudio sem legenda?</summary><p>A extensão fala a legenda que a página mostra. Para áudio sem legenda, use o app para computador, que transcreve o som.</p></details>
+      <details><summary>Achei um erro ou tenho uma ideia.</summary><p>Abra uma conversa em <a href="https://github.com/Strongreen-Company/Klar/issues" rel="noopener">github.com/Strongreen-Company/Klar</a> ou escreva para <a href="mailto:contato@strongreen.com">contato@strongreen.com</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Ouça a reunião em português.</h2>
+      <p>Instale em um minuto e escolha a legenda com um clique.</p>
+      <div class="cta">
+        <a class="btn btn-dark" href="https://chromewebstore.google.com/detail/khdjjdiblkpnmhknpaphccklhgjdcnjc" rel="noopener">Adicionar ao Chrome</a>
+        <a class="btn btn-light" href="https://github.com/Strongreen-Company/Klar/releases/latest" rel="noopener">Firefox e app para PC</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Klar by <a href="https://www.strongreen.com">Ströngreen</a> · <i>Klar</i> é "claro" em alemão</span>
+    <span><a href="politica-de-privacidade-klar.html">Privacidade</a> · <a href="https://github.com/Strongreen-Company/Klar" rel="noopener">Código-fonte</a> · <a href="mailto:contato@strongreen.com">Contato</a></span>
+  </div>
+</footer>
+</body>
+</html>

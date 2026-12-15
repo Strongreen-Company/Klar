@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Klar">
+  <title>Klar</title>
+  <rect width="128" height="128" rx="28" fill="#FBAD18"/>
+  <!-- balão de legenda -->
+  <path fill="#23190A" d="M36 16h56a22 22 0 0 1 22 22v32a22 22 0 0 1-22 22H62l-26 20V92a22 22 0 0 1-22-22V38a22 22 0 0 1 22-22z" transform="translate(0 2)"/>
+  <!-- K -->
+  <g fill="none" stroke="#FBAD18" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 38v36"/>
+    <path d="M46 59 79 39"/>
+    <path d="M46 59 81 78"/>
+  </g>
+</svg>
